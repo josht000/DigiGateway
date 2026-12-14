@@ -35,6 +35,9 @@ struct Cli {
     /// Loop replay continuously for soak testing.
     #[arg(long)]
     replay_loop: bool,
+    /// Optional maximum runtime in seconds, useful for deterministic sample capture and validation harnesses.
+    #[arg(long)]
+    run_seconds: Option<u64>,
 }
 
 fn init_tracing() {
@@ -176,6 +179,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
         });
     }
 
+    let run_seconds = cli.run_seconds;
     let app = router(state);
     let listener = tokio::net::TcpListener::bind(config.bind).await?;
     tracing::info!(
@@ -186,14 +190,25 @@ async fn main() -> Result<(), Box<dyn Error>> {
         "digitrade gateway listening"
     );
     axum::serve(listener, app)
-        .with_graceful_shutdown(async {
-            let _ = tokio::signal::ctrl_c().await;
+        .with_graceful_shutdown(async move {
+            if let Some(seconds) = run_seconds {
+                tokio::select! {
+                    _ = tokio::signal::ctrl_c() => {},
+                    _ = tokio::time::sleep(std::time::Duration::from_secs(seconds)) => {},
+                }
+            } else {
+                let _ = tokio::signal::ctrl_c().await;
+            }
             tracing::info!("shutdown requested");
         })
         .await?;
     hub_handle.shutdown().await;
-    if let Some(task) = recorder_task {
-        task.abort();
+    if let Some(recorder) = recorder_task {
+        match recorder.shutdown().await {
+            Some(Ok(path)) => tracing::info!(path = %path.display(), "recording finalized"),
+            Some(Err(error)) => tracing::warn!(error = %error, "recording finalize failed"),
+            None => tracing::warn!("timed out finalizing recording"),
+        }
     }
     Ok(())
 }

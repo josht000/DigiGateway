@@ -14,12 +14,34 @@ use tokio::sync::mpsc;
 pub const RECORDING_FORMAT: &str = "digigateway-recording";
 pub const RECORDING_VERSION: u32 = 1;
 
+pub struct RecordingHandle {
+    cancel: tokio_util::sync::CancellationToken,
+    task: tokio::task::JoinHandle<Result<PathBuf, String>>,
+}
+
+impl RecordingHandle {
+    /// Request shutdown and wait briefly for the zstd frame footer. Without
+    /// this footer a compressed recording cannot be decoded by standard zstd
+    /// readers, so graceful shutdown is part of the recording format contract.
+    pub async fn shutdown(self) -> Option<Result<PathBuf, String>> {
+        self.cancel.cancel();
+        match tokio::time::timeout(Duration::from_secs(3), self.task).await {
+            Ok(result) => {
+                Some(result.unwrap_or_else(|e| Err(format!("recorder task failed: {e}"))))
+            }
+            Err(_) => None,
+        }
+    }
+}
+
 pub fn spawn_recorder(
     mut rx: mpsc::Receiver<MarketEvent>,
     directory: PathBuf,
     flush_interval: Duration,
-) -> tokio::task::JoinHandle<Result<PathBuf, String>> {
-    tokio::spawn(async move {
+) -> RecordingHandle {
+    let cancel = tokio_util::sync::CancellationToken::new();
+    let task_cancel = cancel.clone();
+    let task = tokio::spawn(async move {
         std::fs::create_dir_all(&directory).map_err(|e| format!("create recording dir: {e}"))?;
         let stamp = chrono::Utc::now().format("%Y%m%dT%H%M%SZ");
         let path = directory.join(format!("session-{stamp}-{}.jsonl.zst", std::process::id()));
@@ -34,6 +56,7 @@ pub fn spawn_recorder(
         flush.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
         loop {
             tokio::select! {
+                _ = task_cancel.cancelled() => break,
                 event = rx.recv() => {
                     let Some(event) = event else { break };
                     let line = encode_event(&event);
@@ -53,7 +76,8 @@ pub fn spawn_recorder(
         drop(writer);
         tracing::info!(path = %path.display(), "session recording closed");
         Ok(path)
-    })
+    });
+    RecordingHandle { cancel, task }
 }
 
 fn write_line(writer: &mut impl Write, value: &Value) -> Result<(), String> {

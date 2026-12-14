@@ -14,7 +14,7 @@ Updated continuously by the implementing agent. Times are local host times.
 | GW-06 | Done | NATS core publisher implements exact `md.*` subjects/payloads, per-subject sequence allocation after queue acceptance, bounded queue, reconnect retry, and metrics. Live `md.quote.BTC-USD` messages verified with the local NATS CLI. |
 | GW-07 | Implemented | Watchdog updates feed health and emits `stale`/`recovered`; upstream connected/degraded/disconnected statuses propagate to clients and `md.status`. Chaos/network-partition verification remains in hardening. |
 | GW-08 | Blocked(external) | IBKR requires founder session. |
-| GW-09 | Implemented | `.jsonl.zst` recording writer, versioned decoder, timestamp-preserving replayer, `--speed`, `--replay-loop`, and `/v1/replay/control` implemented. Recorded live crypto session exists locally under ignored `recordings/`; deterministic replay validation remains in hardening. |
+| GW-09 | Implemented | `.jsonl.zst` recording writer, versioned decoder, timestamp-preserving replayer, `--speed`, `--replay-loop`, and `/v1/replay/control` implemented. Committed `recordings/sample-crypto.jsonl.zst` is a gracefully finalized live crypto capture; decoder/replayer integration tests and live replay verification pass. |
 | GW-10 | Blocked(external) | Founder research task. |
 | GW-11 | Blocked(external) | Founder/VPS deployment task. |
 
@@ -24,6 +24,7 @@ Updated continuously by the implementing agent. Times are local host times.
 - `contracts/protocol_v1_examples.json` in this repo is byte-identical to `C:/data/trading/servers/_infra/contracts/protocol_v1_examples.json`.
 - NATS firehose subjects and payload shapes are implemented as `digitrade_proto::FirehoseMessage`; serialization tests pin the examples in `wire_v1.md`.
 - `examples/verify-client.mjs` is a local dependency-free Node protocol verification client.
+- `examples/inspect-recording.rs` summarizes a `.jsonl.zst` recording. `recordings/sample-crypto.jsonl.zst` is a committed 40-second public crypto sample.
 
 ## Verification evidence
 
@@ -50,6 +51,14 @@ Updated continuously by the implementing agent. Times are local host times.
 - Equity depth returns an explicit unsupported-topic error until GW-08/IBKR.
 - NATS publish retry preserves process-local ordering on write failure, but core NATS publish is not JetStream acknowledgement; consumers must treat `md.*` as a firehose and use websocket snapshots for recovery.
 - Replay mode disables REST backfill, so snapshots initially contain only data observed since replay start. Recorded forming/closed bars are reconstructed from recorded raw ticks.
-- The 1000-client synthetic load test, long soak, chaos disconnect/restart matrix, REST fixture integration tests, exact REST differential test, and replay differential validator are not yet complete.
+- The 1000-client synthetic load test, long soak, full chaos disconnect matrix, REST fixture integration tests, and exact independent REST differential validator are not yet complete. NATS process restart was manually smoke-tested: async-nats reconnected and firehose publication resumed without process restart or sequence reset.
 - Client queue-depth gauges are not yet reset to zero on disconnect.
 - Do not use broad `cargo fmt --all`; use the package-scoped command above because of the external read-only DigiTrade path dependency.
+
+### Post-milestone hardening evidence
+
+- Graceful recorder shutdown now writes the zstd frame footer. `--run-seconds` provides deterministic capture harnesses; a 40 s live capture finalized cleanly and was copied to the committed public sample `recordings/sample-crypto.jsonl.zst`.
+- `cargo run --example inspect-recording -- recordings/sample-crypto.jsonl.zst` decoded 441 events over 40009 ms: 322 clocks, 117 quotes, 1 trade, and 1 status for BTC/USD and ETH/USD.
+- Replay smoke at speed 10 with `--replay-loop` exited protocol verification successfully: 84 first-connection deltas, monotonic resume from quote seq 176 to 177+, reconstructed forming bars, and nonzero NATS quote/trade/bar publish counters.
+- After the half-open backfill fix, live websocket verification showed `bars.BTC/USD.1m` snapshot `bars: 60` with `forming: true`, matching the configured 60-minute lookback plus live forming edge.
+- Integration tests added: in-process websocket hello/snapshot/delta/auth/disconnect cleanup (2 tests) and committed-sample recording/replay ordering (2 tests).

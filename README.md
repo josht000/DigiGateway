@@ -49,12 +49,18 @@ verification client exercises hello, subscriptions, snapshots, live deltas, and
 resume:
 
 node examples/verify-client.mjs ws://127.0.0.1:8081/v1/stream "$(cat config/gateway-token.txt)"
+nInspect a recording:
+
+ cargo run --example inspect-recording -- recordings/sample-crypto.jsonl.zst
 
 ## Replay a recording
 
 Replay a compressed JSONL/zstd recording without connecting to Alpaca:
 
 cargo run --release -- --replay recordings/sample-crypto.jsonl.zst --speed 4
+
+# deterministic bounded demo/capture run
+cargo run --release -- --run-seconds 60
 
 Use `--replay-loop` for soak testing. Replay speed is clamped to `[0.1, 10]`
 and can be changed while running:
