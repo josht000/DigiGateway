@@ -1,0 +1,411 @@
+1797232801189 alpaca-crypto Connected authenticated
+1797237398369 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797237398727 alpaca-crypto Disconnected websocket connect failed: IO error: No such host is known. (os error 11001)
+1797237399239 alpaca-crypto Disconnected websocket connect failed: IO error: A socket operation was attempted to an unreachable host. (os error 10065)
+1797237400427 alpaca-crypto Disconnected websocket connect failed: IO error: A socket operation was attempted to an unreachable host. (os error 10065)
+1797237403487 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237418794 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237434132 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237449359 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237464698 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237479965 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237495299 alpaca-crypto Connected authenticated
+1797237554350 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797237555984 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237571306 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237586542 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237601841 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237617060 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237632292 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237647603 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237662880 alpaca-crypto Connected authenticated
+1797237708143 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797237710752 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237726065 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237741378 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237756700 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237771925 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237787254 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237802485 alpaca-crypto Connected authenticated
+1797237862159 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797237872461 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797237873277 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237888469 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237903704 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237919038 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237934361 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237949694 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797237964927 alpaca-crypto Connected authenticated
+1797238017181 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238019670 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238034914 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238050139 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238065470 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238080751 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238096095 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238111405 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238126723 alpaca-crypto Connected authenticated
+1797238171185 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238173728 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238188958 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238204180 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238219410 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238234645 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238249972 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238265293 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238280623 alpaca-crypto Connected authenticated
+1797238325256 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238327808 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238343144 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238358452 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238373690 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238388934 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238404169 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238419494 alpaca-crypto Connected authenticated
+1797238479166 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238479729 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238494961 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238510285 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238525526 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238540862 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238556173 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238571492 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238586714 alpaca-crypto Connected authenticated
+1797238634222 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238644467 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797238645231 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238660497 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238675727 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238690952 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238706207 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238721442 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238736773 alpaca-crypto Connected authenticated
+1797238787200 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238789270 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238804623 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238819955 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238835284 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238850519 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238865754 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238881080 alpaca-crypto Connected authenticated
+1797238942204 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797238944163 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238959460 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238974687 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797238989917 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239005147 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239020480 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239035706 alpaca-crypto Connected authenticated
+1797239096131 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797239106352 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797239107104 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239122439 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239137676 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239152907 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239168147 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239183347 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239198540 alpaca-crypto Connected authenticated
+1797239250090 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797239250557 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239265790 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239281128 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239296358 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239311681 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239327004 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239342318 alpaca-crypto Connected authenticated
+1797239404306 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797239405903 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239421135 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239436489 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239451727 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239467060 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239482393 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239497737 alpaca-crypto Connected authenticated
+1797239667193 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797239669641 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239684981 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239700212 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239715572 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239730888 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239746217 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239761415 alpaca-crypto Connected authenticated
+1797239878109 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797239880698 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239895938 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239911243 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239926474 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239941750 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239957070 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239972391 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797239987699 alpaca-crypto Connected authenticated
+1797240017175 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240019248 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240034570 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240049810 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240065033 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240080367 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240095587 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240110919 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240126241 alpaca-crypto Connected authenticated
+1797240171184 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240173155 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240188412 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240203597 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240218836 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240234142 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240249472 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240264808 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240280050 alpaca-crypto Connected authenticated
+1797240325173 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240327251 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240342589 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240357823 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240373148 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240388470 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240403800 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240419124 alpaca-crypto Connected authenticated
+1797240479069 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240481583 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240496934 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240512175 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240527492 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240542769 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240558046 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240573240 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240588586 alpaca-crypto Connected authenticated
+1797240634203 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240636793 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240652027 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240667339 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240682660 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240697982 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240713311 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240728549 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240743772 alpaca-crypto Connected authenticated
+1797240788150 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240790757 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240806001 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240821324 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240836523 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240851865 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240867096 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240882345 alpaca-crypto Connected authenticated
+1797240942045 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797240944496 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240959825 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240975047 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797240990376 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241005725 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241021007 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241036242 alpaca-crypto Connected authenticated
+1797241096088 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241098627 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241113855 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241129202 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241144523 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241159843 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241175143 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241190381 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241205617 alpaca-crypto Connected authenticated
+1797241250069 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241252569 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241267896 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241283080 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241298319 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241313539 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241328873 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241344187 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241359529 alpaca-crypto Connected authenticated
+1797241405018 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241407938 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241423218 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241438444 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241453671 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241469032 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241484358 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241499693 alpaca-crypto Connected authenticated
+1797241559182 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241561721 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241576951 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241592289 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241607605 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241622829 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241638160 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241653390 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241668729 alpaca-crypto Connected authenticated
+1797241713122 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241715756 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241730984 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241746211 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241761455 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241776685 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241792020 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241807342 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241822578 alpaca-crypto Connected authenticated
+1797241867047 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797241869616 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241884965 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241900294 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241915521 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241930759 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241946101 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797241961329 alpaca-crypto Connected authenticated
+1797242021070 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242023640 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242038896 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242054239 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242069547 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242084865 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242100093 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242115432 alpaca-crypto Connected authenticated
+1797242175081 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242177669 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242192920 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242208240 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242223475 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242238702 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242254042 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242269376 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242284630 alpaca-crypto Connected authenticated
+1797242330098 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242332599 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242347916 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242363144 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242378478 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242393817 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242409051 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242424329 alpaca-crypto Connected authenticated
+1797242484030 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242485649 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242500874 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242516116 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242531442 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242546769 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242562113 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242577364 alpaca-crypto Connected authenticated
+1797242638097 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242640703 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242655937 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242671264 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242686480 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242701812 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242717045 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242732365 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242747701 alpaca-crypto Connected authenticated
+1797242792158 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242802469 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797242803125 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242818454 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242833699 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242848921 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242864259 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242879487 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242894734 alpaca-crypto Connected authenticated
+1797242946132 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797242948646 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242963991 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242979325 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797242994660 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243009851 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243025165 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243040408 alpaca-crypto Connected authenticated
+1797243100122 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243102732 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243118052 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243133383 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243148726 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243164062 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243179392 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243194692 alpaca-crypto Connected authenticated
+1797243254004 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243256638 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243271831 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243287061 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243302402 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243317737 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243333056 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243348381 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243363616 alpaca-crypto Connected authenticated
+1797243409141 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243419424 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797243420073 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243435306 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243450543 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243465776 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243481073 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243496397 alpaca-crypto Connected authenticated
+1797243562986 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243565523 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243580772 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243596026 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243611325 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243626632 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243641991 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243657238 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243672474 alpaca-crypto Connected authenticated
+1797243717043 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243719618 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243734941 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243750223 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243765568 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243780800 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243796130 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243811354 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243826551 alpaca-crypto Connected authenticated
+1797243871272 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797243873255 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243888584 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243903797 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243919027 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243934214 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243949535 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243964785 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797243980136 alpaca-crypto Connected authenticated
+1797244025157 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244035446 alpaca-crypto Disconnected websocket connect timed out: wss://stream.data.alpaca.markets/v1beta3/crypto/us
+1797244036213 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244051537 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244066870 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244082120 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244097339 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244112566 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244127798 alpaca-crypto Connected authenticated
+1797244180127 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244182583 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244197926 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244213165 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244228393 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244243712 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244259003 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244274240 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244289468 alpaca-crypto Connected authenticated
+1797244334050 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244336584 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244351942 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244367264 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244382485 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244397712 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244413034 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244428320 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244443631 alpaca-crypto Connected authenticated
+1797244488157 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244490740 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244505990 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244521311 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244536631 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244551856 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244567177 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244582506 alpaca-crypto Connected authenticated
+1797244642149 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244644705 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244660039 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244675368 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244690683 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244705915 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244721243 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244736561 alpaca-crypto Connected authenticated
+1797244796037 alpaca-crypto Disconnected read failed: IO error: An existing connection was forcibly closed by the remote host. (os error 10054)
+1797244798605 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244813836 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244829171 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797244844505 alpaca-crypto Degraded connection limit: connection limit exceeded

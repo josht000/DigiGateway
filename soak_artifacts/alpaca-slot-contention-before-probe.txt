@@ -1,0 +1,20 @@
+2026-12-14T12:49Z Alpaca stream contention evidence before controlled probe window
+
+   Id ProcessName       StartTime             Path                                                                     
+   -- -----------       ---------             ----                                                                     
+18320 DigiTrade-desktop 12/14/2026 7:11:01 AM C:\data\trading\digitrade-wt\chat-i1-integration\target\release-build-...
+35820 DigiTrade-gateway 12/14/2026 7:11:03 AM C:\data\trading\digitrade-wt\chat-i1-integration\target\release-build-...
+
+
+
+OwningProcess LocalPort RemoteAddress RemotePort
+------------- --------- ------------- ----------
+        18320     64920 34.145.195.91        443
+        18320     50667 34.145.195.91        443
+
+
+requesting graceful close of noncanonical desktop PID 18320 to release account-level Alpaca stream slot
+SUCCESS: Sent termination signal to the process with PID 18320.
+graceful close was ignored; force-stopping noncanonical desktop and child gateway at 12:49Z for controlled probe window
+SUCCESS: The process with PID 35820 has been terminated.
+SUCCESS: The process with PID 18320 has been terminated.

@@ -1,0 +1,249 @@
+{"attempt":1,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0003031}
+{"event":"connected","status":101,"t":0.2228885,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2230326}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2235414}
+{"count":1,"event":"send_ping","len":0,"t":0.2264848}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2705384}
+{"count":1,"event":"recv_pong","len":0,"t":0.3119412}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2240069}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2248541}
+{"attempt":1,"duration_sec":10.2250964,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2250972}
+{"attempt":2,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000505}
+{"event":"connected","status":101,"t":0.1861799,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1862778}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1863705}
+{"count":1,"event":"send_ping","len":0,"t":0.1989992}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.229557}
+{"count":1,"event":"recv_pong","len":0,"t":0.2703602}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.187505}
+{"count":2,"event":"send_ping","len":0,"t":10.1876441}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1884055}
+{"attempt":2,"duration_sec":10.1886415,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.188642399999999}
+{"attempt":3,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000424}
+{"event":"connected","status":101,"t":0.182923,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1830153}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1831148}
+{"count":1,"event":"send_ping","len":0,"t":0.1845569}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2323496}
+{"count":1,"event":"recv_pong","len":0,"t":0.2728927}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1838637}
+{"count":2,"event":"send_ping","len":0,"t":10.1839583}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.184796}
+{"attempt":3,"duration_sec":10.1850354,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1850362}
+{"attempt":4,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000507}
+{"event":"connected","status":101,"t":0.1804342,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1805363}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1806218}
+{"count":1,"event":"send_ping","len":0,"t":0.1842332}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2229517}
+{"count":1,"event":"recv_pong","len":0,"t":0.2643883}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1820602}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.182138}
+{"attempt":4,"duration_sec":10.1824569,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1824581}
+{"attempt":5,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000396}
+{"event":"connected","status":101,"t":0.1811211,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1812225}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1813395}
+{"count":1,"event":"send_ping","len":0,"t":0.1855363}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2228202}
+{"count":1,"event":"recv_pong","len":0,"t":0.2638846}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1812948}
+{"count":2,"event":"send_ping","len":0,"t":10.1825677}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1826367}
+{"attempt":5,"duration_sec":10.1829035,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1829042}
+{"attempt":6,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000494}
+{"event":"connected","status":101,"t":0.2921762,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2922866}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2923805}
+{"count":1,"event":"send_ping","len":0,"t":0.29562}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3342704}
+{"count":1,"event":"recv_pong","len":0,"t":0.3755242}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2938022}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2938866}
+{"attempt":6,"duration_sec":10.2942163,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2942172}
+{"attempt":7,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.000041}
+{"event":"connected","status":101,"t":0.2806015,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2806927}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2807981}
+{"count":1,"event":"send_ping","len":0,"t":0.2932452}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3227453}
+{"count":1,"event":"recv_pong","len":0,"t":0.3636481}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":false,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":2},"t":10.2811721}
+{"attempt":7,"duration_sec":10.2814456,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2814465}
+{"attempt":8,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000368}
+{"event":"connected","status":101,"t":0.1847108,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1848027}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1848975}
+{"count":1,"event":"send_ping","len":0,"t":0.1990432}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2326409}
+{"count":1,"event":"recv_pong","len":0,"t":0.2740465}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1863725}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1864804}
+{"attempt":8,"duration_sec":10.1868692,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1868703}
+{"attempt":9,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.000043}
+{"event":"connected","status":101,"t":0.1845003,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1846345}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1847417}
+{"count":1,"event":"send_ping","len":0,"t":0.1989706}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2317897}
+{"count":1,"event":"recv_pong","len":0,"t":0.2723783}
+{"count":2,"event":"send_ping","len":0,"t":10.1871189}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1872172}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1872862}
+{"attempt":9,"duration_sec":10.18757,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1875708}
+{"attempt":10,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000442}
+{"event":"connected","status":101,"t":0.1423103,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1424057}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1425195}
+{"count":1,"event":"send_ping","len":0,"t":0.1539776}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.1853909}
+{"count":1,"event":"recv_pong","len":0,"t":0.2256494}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.143044}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1431196}
+{"attempt":10,"duration_sec":10.1433793,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1433801}
+{"attempt":11,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000321}
+{"event":"connected","status":101,"t":0.2792191,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2793122}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2794079}
+{"count":1,"event":"send_ping","len":0,"t":0.2913831}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3236704}
+{"count":1,"event":"recv_pong","len":0,"t":0.3637268}
+{"count":2,"event":"send_ping","len":0,"t":10.280455}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":false,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":2},"t":10.2805911}
+{"attempt":11,"duration_sec":10.2809311,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2809322}
+{"attempt":12,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000444}
+{"event":"connected","status":101,"t":0.177169,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1772597}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1773802}
+{"count":1,"event":"send_ping","len":0,"t":0.1775004}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2191772}
+{"count":1,"event":"recv_pong","len":0,"t":0.2545994}
+{"count":2,"event":"send_ping","len":0,"t":10.1789189}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.179032}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1790889}
+{"attempt":12,"duration_sec":10.1793975,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1793984}
+{"attempt":13,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000431}
+{"event":"connected","status":101,"t":0.1795961,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1797003}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1798125}
+{"count":1,"event":"send_ping","len":0,"t":0.1856868}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2230596}
+{"count":1,"event":"recv_pong","len":0,"t":0.2638813}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1801204}
+{"count":2,"event":"send_ping","len":0,"t":10.1815238}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1815886}
+{"attempt":13,"duration_sec":10.1818161,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1818168}
+{"attempt":14,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000477}
+{"event":"connected","status":101,"t":0.1818071,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1819078}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.182023}
+{"count":1,"event":"send_ping","len":0,"t":0.1842532}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2249668}
+{"count":1,"event":"recv_pong","len":0,"t":0.2668079}
+{"count":2,"event":"send_ping","len":0,"t":10.1835379}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":false,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":2},"t":10.1836362}
+{"attempt":14,"duration_sec":10.1839398,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1839405}
+{"attempt":15,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000243}
+{"event":"connected","status":101,"t":0.2810395,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2811495}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2812591}
+{"count":1,"event":"send_ping","len":0,"t":0.2915096}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3225787}
+{"count":1,"event":"recv_pong","len":0,"t":0.3620191}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2829308}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2830794}
+{"attempt":15,"duration_sec":10.2836191,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2836204}
+{"attempt":16,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000376}
+{"event":"connected","status":101,"t":0.1852633,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.185375}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1855007}
+{"count":1,"event":"send_ping","len":0,"t":0.2001591}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2282411}
+{"count":1,"event":"recv_pong","len":0,"t":0.2701066}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1857167}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1857872}
+{"attempt":16,"duration_sec":10.1860387,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1860395}
+{"attempt":17,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000353}
+{"event":"connected","status":101,"t":0.2699968,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2700987}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2702016}
+{"count":1,"event":"send_ping","len":0,"t":0.2703197}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3131061}
+{"count":1,"event":"recv_pong","len":0,"t":0.3533008}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2713849}
+{"count":2,"event":"send_ping","len":0,"t":10.2714815}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2715326}
+{"attempt":17,"duration_sec":10.2717736,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2717744}
+{"attempt":18,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000346}
+{"event":"connected","status":101,"t":0.2089261,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.2090341}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.2091464}
+{"count":1,"event":"send_ping","len":0,"t":0.214867}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2516231}
+{"count":1,"event":"recv_pong","len":0,"t":0.2985306}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2100184}
+{"count":2,"event":"send_ping","len":0,"t":10.2101292}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2102531}
+{"attempt":18,"duration_sec":10.2104919,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2104927}
+{"attempt":19,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000392}
+{"event":"connected","status":101,"t":0.1767395,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1768349}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1769282}
+{"count":1,"event":"send_ping","len":0,"t":0.1845356}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2189752}
+{"count":1,"event":"recv_pong","len":0,"t":0.2605542}
+{"count":2,"event":"send_ping","len":0,"t":10.1780176}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1781289}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1781805}
+{"attempt":19,"duration_sec":10.1784172,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.178418}
+{"attempt":20,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000509}
+{"event":"connected","status":101,"t":0.1812457,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1813412}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1814432}
+{"count":1,"event":"send_ping","len":0,"t":0.1815861}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2236899}
+{"count":1,"event":"recv_pong","len":0,"t":0.2638898}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":false,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":2},"t":10.1783456}
+{"attempt":20,"duration_sec":10.1786542,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.178655}
+{"attempt":21,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000306}
+{"event":"connected","status":101,"t":0.1972715,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.197367}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1974556}
+{"count":1,"event":"send_ping","len":0,"t":0.1984741}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2394485}
+{"count":1,"event":"recv_pong","len":0,"t":0.280442}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1990515}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1991369}
+{"attempt":21,"duration_sec":10.1993852,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.199386}
+{"attempt":22,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000521}
+{"event":"connected","status":101,"t":0.1829353,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1830345}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1831386}
+{"count":1,"event":"send_ping","len":0,"t":0.1990812}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2253367}
+{"count":1,"event":"recv_pong","len":0,"t":0.2661594}
+{"count":2,"event":"send_ping","len":0,"t":10.185156}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1852706}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1853258}
+{"attempt":22,"duration_sec":10.185601,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1856018}
+{"attempt":23,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000248}
+{"event":"connected","status":101,"t":0.1731267,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1732254}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1733458}
+{"count":1,"event":"send_ping","len":0,"t":0.1837394}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2152267}
+{"count":1,"event":"recv_pong","len":0,"t":0.2558554}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1747074}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.1747875}
+{"attempt":23,"duration_sec":10.1750534,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1750542}
+{"attempt":24,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":3,"nodelay":"off","payload":"empty","ping_ms":10000,"retry406":15,"shape":"split","symbols":"control","tls":"native"},"t":0.0000241}
+{"event":"connected","status":101,"t":0.2766469,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.276746}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.276861}
+{"count":1,"event":"send_ping","len":0,"t":0.2907531}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.3195019}
+{"count":1,"event":"recv_pong","len":0,"t":0.3592442}
+{"count":2,"event":"send_ping","len":0,"t":10.2777215}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.2778297}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":2,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.2778771}
+{"attempt":24,"duration_sec":10.2781206,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.2781214}

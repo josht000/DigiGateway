@@ -1,0 +1,9 @@
+2026-12-14T12:21:40Z
+A exact-repro native-tls manual-empty-ping-10s
+12:22Z B exact-repro native-tls manual-empty-ping-10s started inside coordinator 90s penalty window
+2026-12-14T12:47Z probe C exact production shape: native tls, split, empty ping, immediate first tick, control symbols; attempting during documented slot contention; output upstream-probe-C.jsonl
+2026-12-14T12:48Z probe D exact production shape: native tls, split, empty ping, immediate first tick, control symbols; retry406=10 after force-closing noncanonical desktop stream owner; output upstream-probe-D.jsonl
+2026-12-14T12:55Z probe E full six-symbol trades+quotes workload: native tls, split, empty ping, immediate first tick; output upstream-probe-E.jsonl
+2026-12-14T13:20Z controlled competitor probe F: one exact-shape unauthenticated 406 attempt while canonical coordinator owns stream; tests whether account-limit probes disturb the active connection; output upstream-probe-F.jsonl
+2026-12-14T13:20Z controlled stock-stream competitor: Python websockets client authenticates to /v2/iex while canonical crypto stream is active; tests cross-feed account-slot interference; output stock-competitor.log
+2026-12-14T13:34Z probe G controlled contention reproduction: exact production shape, retry406=15s aggressive retry loop, minutes=3 hold, control symbols; canonical gateway 37784 has been sole owner since 13:01:57Z (31+ min zero read errors); tests whether duplicate-credential contention RSTs the incumbent; output upstream-probe-G.jsonl

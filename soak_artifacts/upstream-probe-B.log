@@ -1,0 +1,9 @@
+t=0.0000409 text1 [{"T":"success","msg":"connected"}]
+t=0.0001715 send_ping
+t=0.0428336 text2 [{"T":"error","code":406,"msg":"connection limit exceeded"}]
+t=0.0848871 recv_pong len=0
+t=10.001982 send_ping
+t=10.0021357 text3 [{"T":"error","code":404,"msg":"auth timeout"}]
+t=10.0021744 ERROR WebSocket protocol error: Connection reset without closing handshake
+Error: "read: WebSocket protocol error: Connection reset without closing handshake"
+exit=1

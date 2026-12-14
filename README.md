@@ -109,3 +109,18 @@ workspace. The package-scoped command above is mandatory.
 Never commit live Alpaca key values. Vendor errors are surfaced as feed status
 and protocol errors; the service never substitutes fixture data for failed live
 credentials.
+
+## Operations: Alpaca stream slot
+
+Alpaca permits exactly one streaming connection per feed per account and
+enforces it first-wins: while the gateway holds the crypto slot, any other
+same-credential client (a desktop worktree, a test gateway, or
+`examples/upstream-probe.rs`) is rejected with `406 connection limit exceeded`
+and cannot displace or reset the gateway. However, whenever the gateway's
+connection cycles for any reason, a competing client can win the reconnect
+race and lock the gateway out for minutes at a time. Therefore never run a
+second stream consumer with the same credentials while the canonical gateway
+is live. Contention is visible in the
+`digigateway_upstream_connection_limit_total` metric and the upstream warning
+logs; the 2026-12-14 stability investigation with full controlled-probe
+evidence is in `soak_artifacts/upstream-stability-investigation.md`.

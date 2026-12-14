@@ -1,0 +1,2 @@
+Error: "read: WebSocket protocol error: Connection reset without closing handshake"
+exit=1

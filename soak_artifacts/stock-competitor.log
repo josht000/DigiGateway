@@ -1,0 +1,9 @@
+{"t": 0.32914137840270996, "event": "connected"}
+{"t": 0.32927751541137695, "event": "hello", "text": "[{\"T\":\"success\",\"msg\":\"connected\"}]"}
+{"t": 0.32948780059814453, "event": "auth_resp", "text": "[{\"T\":\"success\",\"msg\":\"authenticated\"}]"}
+{"t": 0.37999868392944336, "event": "sub_resp", "text": "[{\"T\":\"subscription\",\"trades\":[\"SPY\"],\"quotes\":[\"SPY\"],\"corrections\":[\"SPY\"],\"cancelErrors\":[\"SPY\"]}]"}
+{"t": 30.42602562904358, "event": "recv_timeout"}
+{"t": 60.43084502220154, "event": "recv_timeout"}
+{"t": 90.4428563117981, "event": "recv_timeout"}
+{"t": 120.4460039138794, "event": "recv_timeout"}
+{"t": 150.4589240550995, "event": "recv_timeout"}

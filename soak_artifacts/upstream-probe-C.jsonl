@@ -1,0 +1,10 @@
+{"attempt":1,"event":"probe_start","options":{"auth":"immediate","first":"immediate","minutes":4,"payload":"empty","ping_ms":10000,"retry406":0,"shape":"split","symbols":"control","tls":"native"},"t":0.0000472}
+{"event":"connected","status":101,"t":0.1657787,"tls":"native"}
+{"event":"auth_sent","ordering":"before_hello","t":0.1659047}
+{"count":1,"details":{"len":35,"text":"[{\"T\":\"success\",\"msg\":\"connected\"}]","types":["success"]},"event":"text","t":0.1660469}
+{"count":1,"event":"send_ping","len":0,"t":0.1743489}
+{"count":2,"details":{"len":60,"text":"[{\"T\":\"error\",\"code\":406,\"msg\":\"connection limit exceeded\"}]","types":["error"]},"event":"text","t":0.2107633}
+{"count":1,"event":"recv_pong","len":0,"t":0.2156845}
+{"count":3,"details":{"len":47,"text":"[{\"T\":\"error\",\"code\":404,\"msg\":\"auth timeout\"}]","types":["error"]},"event":"text","t":10.1652879}
+{"error":"WebSocket protocol error: Connection reset without closing handshake","event":"read_error","stats":{"auth_timeout":true,"authenticated":false,"connection_limit":true,"market_messages":0,"pings_received":0,"pings_sent":1,"pongs_received":1,"subscribed":false,"text_messages":3},"t":10.165391}
+{"attempt":1,"duration_sec":10.1656513,"error":"read: WebSocket protocol error: Connection reset without closing handshake","event":"probe_end","ok":false,"t":10.1656521}

@@ -459,6 +459,7 @@ async fn feed_worker(
     let mut connection: Option<Connection> = None;
     let mut ping = interval(UPSTREAM_PING_INTERVAL);
     ping.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+    let mut ping_sequence = 0u64;
 
     loop {
         if cancel.is_cancelled() {
@@ -496,6 +497,10 @@ async fn feed_worker(
                         "digigateway_upstream_connect_total",
                         &[("feed", feed.name())],
                     );
+                    // Schedule the first client keepalive one full interval after the
+                    // connection is established, matching the stable Python reference
+                    // client instead of firing an immediate ping during auth.
+                    ping.reset();
                     tracing::info!(feed = feed.name(), url = %socket_url(&config, feed), "upstream websocket connected; auth sent");
                 }
                 Err(error) => {
@@ -534,10 +539,13 @@ async fn feed_worker(
                 if changed.is_err() { break; }
             }
             _ = ping.tick() => {
-                metrics.inc("digigateway_upstream_ping_sent_total", &[("feed", feed.name())]);
-                if let Err(error) = socket.write.send(tokio_tungstenite::tungstenite::Message::Ping(Vec::new().into())).await {
+                ping_sequence = ping_sequence.wrapping_add(1);
+                let payload = format!("dgw-keepalive-{ping_sequence}").into_bytes();
+                if let Err(error) = socket.write.send(tokio_tungstenite::tungstenite::Message::Ping(payload.into())).await {
                     tracing::warn!(feed = feed.name(), error = %error, "upstream ping failed");
                     disconnect = true;
+                } else {
+                    metrics.inc("digigateway_upstream_ping_sent_total", &[("feed", feed.name())]);
                 }
             }
             frame = socket.read.next() => {
@@ -561,6 +569,7 @@ async fn feed_worker(
                                     socket.subscribed.clear();
                                     backoff.reset();
                                     metrics.inc("digigateway_upstream_auth_total", &[("feed", feed.name())]);
+                                    tracing::info!(feed = feed.name(), "upstream websocket authenticated");
                                     send_status(&events, feed, FeedState::Connected, "authenticated").await;
                                 }
                                 AlpacaSignal::AuthFailed(message) => {
@@ -570,7 +579,11 @@ async fn feed_worker(
                                     disconnect = true;
                                 }
                                 AlpacaSignal::ConnectionLimit(message) => {
-                                    tracing::warn!(feed = feed.name(), error = %message, "upstream connection limit");
+                                    metrics.inc(
+                                        "digigateway_upstream_connection_limit_total",
+                                        &[("feed", feed.name())],
+                                    );
+                                    tracing::warn!(feed = feed.name(), error = %message, "upstream connection limit; another stream consumer is using this account's websocket slot");
                                     send_status(&events, feed, FeedState::Degraded, format!("connection limit: {message}")).await;
                                     backoff.penalize(CONNECTION_LIMIT_BACKOFF);
                                     disconnect = true;
@@ -582,8 +595,21 @@ async fn feed_worker(
                             }
                         }
                     }
-                    Some(Ok(tokio_tungstenite::tungstenite::Message::Ping(_))) => {
+                    Some(Ok(tokio_tungstenite::tungstenite::Message::Ping(payload))) => {
                         metrics.inc("digigateway_upstream_ping_received_total", &[("feed", feed.name())]);
+                        // tungstenite automatically queues a Pong reply inside its internal
+                        // write buffer, but that buffer is only flushed by the next read,
+                        // write, or flush call. Without an explicit flush the pong can wait
+                        // for the next periodic client ping (up to one keepalive interval),
+                        // so flush the write half immediately to minimize server-pong latency.
+                        if let Err(error) = socket.write.flush().await {
+                            metrics.inc("digigateway_upstream_read_error_total", &[("feed", feed.name())]);
+                            tracing::warn!(feed = feed.name(), error = %error, len = payload.len(), "upstream pong flush failed");
+                            send_status(&events, feed, FeedState::Disconnected, format!("pong flush failed: {error}")).await;
+                            disconnect = true;
+                        } else {
+                            tracing::debug!(feed = feed.name(), len = payload.len(), "upstream server ping; automatic pong flushed");
+                        }
                     }
                     Some(Ok(tokio_tungstenite::tungstenite::Message::Pong(_))) => {
                         metrics.inc("digigateway_upstream_pong_received_total", &[("feed", feed.name())]);
@@ -901,5 +927,67 @@ mod tests {
         for _ in 0..20 {
             assert!(backoff.next_delay() <= Duration::from_secs(37));
         }
+    }
+
+    /// Regression guard for Alpaca's server-initiated keepalive: even when
+    /// the client websocket is split and the application is also sending its
+    /// own periodic client pings, tungstenite must flush the automatic Pong
+    /// reply to a server Ping. Alpaca closes connections whose application
+    /// fails that protocol-level heartbeat.
+    #[tokio::test]
+    async fn split_client_flushes_automatic_pong_while_sending_manual_pings() {
+        use tokio_tungstenite::tungstenite::Message;
+
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            let (tcp, _) = listener.accept().await.unwrap();
+            let mut server = tokio_tungstenite::accept_async(tcp).await.unwrap();
+            server
+                .send(Message::Ping(b"alpaca-style-server-ping".as_slice().into()))
+                .await
+                .unwrap();
+            tokio::time::timeout(Duration::from_secs(2), async {
+                loop {
+                    match server.next().await {
+                        Some(Ok(Message::Pong(payload)))
+                            if payload.as_ref() == b"alpaca-style-server-ping" =>
+                        {
+                            break true;
+                        }
+                        Some(Ok(_)) => {}
+                        Some(Err(error)) => panic!("server read failed: {error}"),
+                        None => panic!("client disconnected before pong"),
+                    }
+                }
+            })
+            .await
+            .unwrap_or(false)
+        });
+
+        let url = format!("ws://{addr}");
+        let client = tokio_tungstenite::connect_async(url).await.unwrap().0;
+        let (mut write, mut read) = client.split();
+        let client_task = tokio::spawn(async move {
+            let mut manual = tokio::time::interval(Duration::from_millis(25));
+            manual.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+            let stop = tokio::time::Instant::now() + Duration::from_millis(500);
+            while tokio::time::Instant::now() < stop {
+                tokio::select! {
+                    _ = manual.tick() => {
+                        write.send(Message::Ping(Vec::new().into())).await.unwrap();
+                    }
+                    frame = read.next() => {
+                        if frame.is_none() { break; }
+                    }
+                }
+            }
+        });
+
+        assert!(
+            server.await.unwrap(),
+            "split client did not flush automatic pong"
+        );
+        let _ = tokio::time::timeout(Duration::from_secs(2), client_task).await;
     }
 }

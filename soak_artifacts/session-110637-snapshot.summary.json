@@ -1,0 +1,15 @@
+{
+  "completeInputEventLines": 33187,
+  "decodeError": "incomplete frame",
+  "first": 1797246397061,
+  "input": "recordings/session-20261214T110637Z-22364.jsonl.zst",
+  "inputEvents": 33187,
+  "last": 1797250041407,
+  "maxSeconds": null,
+  "output": "soak_artifacts/session-110637-lenient.jsonl.zst",
+  "outputEvents": 33187,
+  "spanMs": 3644346,
+  "strictVerify": true,
+  "truncatedFinalLine": false,
+  "type": "recording_snapshot"
+}

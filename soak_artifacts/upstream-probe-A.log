@@ -1,0 +1,12 @@
+   Compiling digitrade-gateway v0.1.0 (C:\data\trading\servers\DigiGateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.07s
+     Running `target\debug\examples\upstream-probe.exe 10 10000`
+t=0.0000745 text1 [{"T":"success","msg":"connected"}]
+t=0.0092703 send_ping
+t=0.0499514 text2 [{"T":"error","code":406,"msg":"connection limit exceeded"}]
+t=0.0918071 recv_pong len=0
+t=10.0007814 text3 [{"T":"error","code":404,"msg":"auth timeout"}]
+t=10.0008592 ERROR WebSocket protocol error: Connection reset without closing handshake
+Error: "read: WebSocket protocol error: Connection reset without closing handshake"
+error: process didn't exit successfully: `target\debug\examples\upstream-probe.exe 10 10000` (exit code: 1)
+exit=1
