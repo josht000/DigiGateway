@@ -29,6 +29,7 @@ thiserror = "2"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 tokio-util = "0.7"
 clap = { version = "4", features = ["derive"] }
+zstd = { version = "0.13", default-features = false }
 
 [package]
 name = "digitrade-gateway"
@@ -64,6 +65,7 @@ thiserror.workspace = true
 flate2.workspace = true
 tokio-util.workspace = true
 clap.workspace = true
+zstd.workspace = true
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["test-util"] }

@@ -5,23 +5,47 @@ use crate::config::{GatewayConfig, token_eq};
 use crate::metrics::{Metrics, now_unix_ms};
 use axum::Router;
 use axum::body::Body;
-use axum::extract::State;
+use axum::extract::{State, WebSocketUpgrade};
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Clone)]
 pub struct HttpState {
     pub config: Arc<GatewayConfig>,
     pub metrics: Arc<Metrics>,
+    pub hub: Option<crate::hub::HubHandle>,
+    pub replay_control: Option<Arc<crate::recording::ReplayControl>>,
+    client_ids: Arc<AtomicU64>,
 }
 
 impl HttpState {
     pub fn new(config: Arc<GatewayConfig>, metrics: Arc<Metrics>) -> Self {
-        Self { config, metrics }
+        Self {
+            config,
+            metrics,
+            hub: None,
+            replay_control: None,
+            client_ids: Arc::new(AtomicU64::new(1)),
+        }
+    }
+
+    pub fn with_hub(mut self, hub: crate::hub::HubHandle) -> Self {
+        self.hub = Some(hub);
+        self
+    }
+
+    pub fn with_replay_control(mut self, control: Arc<crate::recording::ReplayControl>) -> Self {
+        self.replay_control = Some(control);
+        self
+    }
+
+    pub fn next_client_id(&self) -> u64 {
+        self.client_ids.fetch_add(1, Ordering::Relaxed)
     }
 }
 
@@ -38,6 +62,11 @@ pub fn router(state: HttpState) -> Router {
     Router::new()
         .route("/healthz", get(healthz))
         .route("/metrics", get(metrics_text))
+        .route("/v1/stream", get(stream_ws))
+        .route(
+            "/v1/replay/control",
+            get(replay_control_get).post(replay_control_post),
+        )
         .with_state(state)
 }
 
@@ -66,6 +95,64 @@ async fn metrics_text(State(state): State<HttpState>, headers: HeaderMap) -> Res
         state.metrics.render_prometheus(),
     )
         .into_response()
+}
+
+async fn stream_ws(
+    State(state): State<HttpState>,
+    headers: HeaderMap,
+    ws: WebSocketUpgrade,
+) -> Response {
+    if !origin_allowed(header_origin(&headers), &state.config) {
+        return (StatusCode::FORBIDDEN, "websocket origin rejected").into_response();
+    }
+    if state.hub.is_none() {
+        return (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "market-data hub unavailable",
+        )
+            .into_response();
+    }
+    let max = state.config.max_frame_bytes;
+    ws.max_message_size(max)
+        .max_frame_size(max)
+        .on_upgrade(move |socket| crate::client_ws::handle_stream_socket(socket, state))
+}
+
+#[derive(Serialize)]
+struct ReplayControlResponse {
+    enabled: bool,
+    speed: f64,
+}
+
+#[derive(Deserialize)]
+struct ReplayControlRequest {
+    speed: f64,
+}
+
+async fn replay_control_get(State(state): State<HttpState>) -> axum::Json<ReplayControlResponse> {
+    axum::Json(ReplayControlResponse {
+        enabled: state.replay_control.is_some(),
+        speed: state
+            .replay_control
+            .as_ref()
+            .map(|c| c.speed())
+            .unwrap_or(1.0),
+    })
+}
+
+async fn replay_control_post(
+    State(state): State<HttpState>,
+    axum::Json(request): axum::Json<ReplayControlRequest>,
+) -> axum::Json<ReplayControlResponse> {
+    let speed = state
+        .replay_control
+        .as_ref()
+        .map(|control| control.set_speed(request.speed))
+        .unwrap_or(1.0);
+    axum::Json(ReplayControlResponse {
+        enabled: state.replay_control.is_some(),
+        speed,
+    })
 }
 
 pub fn bearer_authorized(headers: &HeaderMap, expected_token: &str) -> bool {

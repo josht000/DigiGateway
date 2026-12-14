@@ -6,32 +6,50 @@ Updated continuously by the implementing agent. Times are local host times.
 
 | ID | State | Notes |
 |---|---|---|
-| GW-01 | In progress | Workspace, redacted config loader, exact-origin helpers, token handling, structured tracing, `/healthz`, `/metrics` scaffolded. Stream auth enforcement arrives with `/v1/stream`. |
-| GW-02 | In progress | `crates/digitrade-proto` exists and is serde-only at runtime. Protocol v1 client/server messages, topics, envelopes, and exact NATS firehose types are implemented with serialization tests. Contract examples copied to `_infra/contracts/protocol_v1_examples.json`. |
-| GW-03 | Not started | Alpaca async upstream manager planned next. |
-| GW-04 | Not started | Bar builder/backfill planned. |
-| GW-05 | Not started | Client WS snapshot/delta server planned. |
-| GW-06 | Not started | NATS publisher planned immediately after upstream manager; exact types already exist in proto. |
-| GW-07 | Not started | Watchdog planned. |
+| GW-01 | Done | Workspace, redacted config loader, exact-origin validation, generated/constant-time-compared bearer token, structured tracing, loopback-only default bind, `/healthz`, `/metrics`, and authenticated protocol-v1 websocket surface are implemented. |
+| GW-02 | Done | `crates/digitrade-proto` is serde-only at runtime. Protocol v1 client/server messages, topics, envelopes, and exact NATS firehose types are implemented with serialization tests. Contract examples are copied to `_infra/contracts/protocol_v1_examples.json`. |
+| GW-03 | Done | Alpaca stock/crypto upstream manager implemented: one websocket per feed, auth/error classification, bounded reconnect backoff, incremental refcounted subscriptions, ping, logical-clock ticks even during outages, and bounded event forwarding. Live Alpaca crypto authentication and quote/trade traffic verified. |
+| GW-04 | Implemented/live-verified | Bar builder supports clock-driven close, forming/closed statuses, grace amendments, sparse gaps, UTC epoch alignment, 30s trade aggregation, and 1m REST bars. REST pagination and half-open backfill range implemented; live crypto snapshots verified. Additional adversarial/property integration coverage remains in hardening. |
+| GW-05 | Implemented/live-verified | `/v1/stream` implements hello auth, caps, exact protocol JSON, snapshots then monotonic deltas, ring resume, lag resnapshot, per-client bounded queues, quote/forming-bar/depth coalescing, overflow degraded status, transport ping, and disconnect refcount cleanup. Node verification client passed live crypto snapshot/delta/resume. |
+| GW-06 | Done | NATS core publisher implements exact `md.*` subjects/payloads, per-subject sequence allocation after queue acceptance, bounded queue, reconnect retry, and metrics. Live `md.quote.BTC-USD` messages verified with the local NATS CLI. |
+| GW-07 | Implemented | Watchdog updates feed health and emits `stale`/`recovered`; upstream connected/degraded/disconnected statuses propagate to clients and `md.status`. Chaos/network-partition verification remains in hardening. |
 | GW-08 | Blocked(external) | IBKR requires founder session. |
-| GW-09 | Not started | Recorder/replayer planned. |
+| GW-09 | Implemented | `.jsonl.zst` recording writer, versioned decoder, timestamp-preserving replayer, `--speed`, `--replay-loop`, and `/v1/replay/control` implemented. Recorded live crypto session exists locally under ignored `recordings/`; deterministic replay validation remains in hardening. |
 | GW-10 | Blocked(external) | Founder research task. |
 | GW-11 | Blocked(external) | Founder/VPS deployment task. |
 
 ## Cross-service artifacts
 
-- `crates/digitrade-proto` is available for path dependency now, but treat it as unstable until GW-02 is marked Done.
-- `contracts/protocol_v1_examples.json` in this repo is copied to `C:/data/trading/servers/_infra/contracts/protocol_v1_examples.json`.
+- `crates/digitrade-proto` is available for path dependency now.
+- `contracts/protocol_v1_examples.json` in this repo is byte-identical to `C:/data/trading/servers/_infra/contracts/protocol_v1_examples.json`.
 - NATS firehose subjects and payload shapes are implemented as `digitrade_proto::FirehoseMessage`; serialization tests pin the examples in `wire_v1.md`.
+- `examples/verify-client.mjs` is a local dependency-free Node protocol verification client.
 
 ## Verification evidence
 
-- 2026-12-13 scaffold: `cargo test --workspace` passed (14 tests total: 9 gateway + 5 proto) after aligning `serde_json` below 1.0.147 for compatibility with the read-only DigiTrade workspace.
-- 2026-12-13 smoke: `cargo run --quiet` served `/healthz` (`status:"ok"`, protocol 1) and `/metrics` on 127.0.0.1:8081.
-- 2026-12-13 validation: package-scoped `cargo fmt -p digitrade-gateway -p digitrade-proto -- --check` passed; `cargo clippy --workspace --all-targets -- -D warnings` passed. Important: `cargo fmt --all` must not be used because the path dependency can pull rustfmt into the read-only DigiTrade workspace. An accidental invocation was immediately reverted by timestamp-scoped restore after saving a backup patch under this repo's ignored `target/incident-backups/`; final DigiTrade diff for touched Rust files is empty and pre-existing non-Rust dirty files were not touched.
+- 2026-12-13 scaffold: `cargo test --workspace` passed after aligning `serde_json` below 1.0.147 for compatibility with the read-only DigiTrade workspace.
+- 2026-12-13 scaffold smoke: `/healthz` (`status:"ok"`, protocol 1) and `/metrics` served on `127.0.0.1:8081`.
+- 2026-12-14 validation: package-scoped `cargo fmt -p digitrade-gateway -p digitrade-proto -- --check` passed; `cargo clippy --workspace --all-targets -- -D warnings` passed; `cargo test --workspace` passed (37 gateway + 5 proto tests).
+- 2026-12-14 live crypto smoke: local `.env` pointed only at `C:/data/trading/digitrade/.env` (no copied secrets). Gateway authenticated to Alpaca crypto, REST-backfilled BTC/USD and ETH/USD 30s/1m snapshots, published NATS, and recorded a session.
+- 2026-12-14 NATS verification: `_infra/nats/nats.exe sub md.quote.BTC-USD --count=2` received exact JSON quote payloads with normalized `BTC-USD`, monotonic seq 128 then 129, `ts_exchange`, and `ts_recv`.
+- 2026-12-14 client verification: `node examples/verify-client.mjs ...` exited 0. First connection received server hello plus snapshots for `bars.BTC/USD.1m`, `quotes.BTC/USD`, and `trades.BTC/USD`; live deltas followed. Reconnect using per-topic `resume_from` received strictly following quote sequence numbers with no protocol errors.
+- 2026-12-14 live metrics evidence included `digigateway_upstream_auth_total{feed="alpaca-crypto"} 1`, `digigateway_nats_connect_total 1`, nonzero quote/bar publish counters, nonzero backfill bar counters, and `digigateway_tick_to_client_ms_count 19`.
 
 ## Decisions
 
 - The service does not mutate process environment variables. It merges config as process env > local `.env` > explicitly configured Alpaca env file. Blank local placeholders do not mask inherited credentials.
 - Metrics use a small in-process Prometheus text registry to avoid an exporter dependency; this is sufficient for the single-process demo target.
 - `digitrade-proto` remains transport-independent and serde-only so ScanningServer, desktop, and wasm consumers can depend on it safely.
+- The hub is a single actor owning topic state. This trades a small amount of parallelism for deterministic resume/backfill ordering, simple refcounting, and no lock-heavy hot paths. Broadcast fan-out and client writes occur outside the actor.
+- Backfilled bar ranges are half-open `[start,end)` even when vendor REST endpoints treat end boundaries inclusively.
+- Logical clock ticks are emitted independently of websocket connection state so forming bars close during upstream outages; clocks are explicitly not market activity for stale detection.
+- Recording uses zstd-compressed JSON Lines (`.jsonl.zst`) rather than introducing a second binary format before protocol v1 has settled.
+
+## Known limitations / hardening backlog
+
+- Equity depth returns an explicit unsupported-topic error until GW-08/IBKR.
+- NATS publish retry preserves process-local ordering on write failure, but core NATS publish is not JetStream acknowledgement; consumers must treat `md.*` as a firehose and use websocket snapshots for recovery.
+- Replay mode disables REST backfill, so snapshots initially contain only data observed since replay start. Recorded forming/closed bars are reconstructed from recorded raw ticks.
+- The 1000-client synthetic load test, long soak, chaos disconnect/restart matrix, REST fixture integration tests, exact REST differential test, and replay differential validator are not yet complete.
+- Client queue-depth gauges are not yet reset to zero on disconnect.
+- Do not use broad `cargo fmt --all`; use the package-scoped command above because of the external read-only DigiTrade path dependency.

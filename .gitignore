@@ -3,6 +3,6 @@
 *.local.env
 config/gateway-token.txt
 config/*.local
-recordings/session-*.ndjson.gz
+recordings/session-*.jsonl.zst
 recordings/tmp/
-# Small public-market-data samples named sample-*.ndjson.gz are commitable.
+# Small public-market-data samples named sample-*.jsonl.zst are commitable.

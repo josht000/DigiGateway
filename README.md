@@ -44,17 +44,28 @@ Topics are `bars.{sym}.{tf}`, `trades.{sym}`, `quotes.{sym}`, and
 `topic`, `seq`, `ts_exchange`, and `ts_recv`. Reconnect with
 `resume_from` set to the last sequence seen for each topic.
 
-Canonical examples live in `contracts/protocol_v1_examples.json`.
+Canonical examples live in `contracts/protocol_v1_examples.json`. A local
+verification client exercises hello, subscriptions, snapshots, live deltas, and
+resume:
+
+node examples/verify-client.mjs ws://127.0.0.1:8081/v1/stream "$(cat config/gateway-token.txt)"
 
 ## Replay a recording
 
-Replayer support is part of GW-09 and is under active implementation. The
-intended command is:
+Replay a compressed JSONL/zstd recording without connecting to Alpaca:
 
-cargo run --release -- replay recordings/sample-crypto.ndjson.gz --speed 4
+cargo run --release -- --replay recordings/sample-crypto.jsonl.zst --speed 4
+
+Use `--replay-loop` for soak testing. Replay speed is clamped to `[0.1, 10]`
+and can be changed while running:
+
+curl -X POST -H 'content-type: application/json' \
+  -d '{"speed":2.0}' http://127.0.0.1:8081/v1/replay/control
 
 The replayer preserves recorded exchange timestamps and relative timing while
-serving the normal live protocol and NATS firehose.
+serving the normal live protocol and NATS firehose. Recordings are enabled with
+`DIGITRADE_GATEWAY_RECORD=1` and written under `recordings/` as
+`session-*.jsonl.zst`.
 
 ## Repository layout
 
