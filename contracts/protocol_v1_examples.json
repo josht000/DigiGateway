@@ -1,0 +1,23 @@
+{
+  "client_messages": {
+    "hello": {"type":"hello","protocol":1,"token":"<bearer-token>","client":"example"},
+    "sub": {"type":"sub","topics":[{"topic":"bars.BTC/USD.1m"},{"topic":"trades.BTC/USD","resume_from":42}]},
+    "unsub": {"type":"unsub","topics":["bars.BTC/USD.1m"]},
+    "ping": {"type":"ping","nonce":7}
+  },
+  "server_messages": {
+    "hello": {"type":"hello","topic":"","seq":0,"ts_exchange":null,"ts_recv":1734200000000,"protocol":1,"server":"digitrade-gateway","session":"example-session"},
+    "snapshot": {"type":"snapshot","topic":"bars.BTC/USD.1m","seq":42,"ts_exchange":null,"ts_recv":1734200000000,"snapshot":{"bars":[{"ts":1734199980,"open":100000.0,"high":100100.0,"low":99900.0,"close":100050.0,"volume":3.5}]}},
+    "delta_trade": {"type":"delta","topic":"trades.BTC/USD","seq":43,"ts_exchange":1734200000000,"ts_recv":1734200000042,"delta":{"kind":"trade","price":100001.5,"size":0.25}},
+    "delta_bar": {"type":"delta","topic":"bars.BTC/USD.1m","seq":44,"ts_exchange":1734200000000,"ts_recv":1734200000042,"delta":{"kind":"bar","status":"forming","bar":{"ts":1734200000,"open":100000.0,"high":100001.5,"low":100000.0,"close":100001.5,"volume":0.25}}},
+    "status": {"type":"status","topic":"","seq":1,"ts_exchange":null,"ts_recv":1734200000055,"feed":"alpaca-crypto","state":"connected","detail":"authenticated"},
+    "ping": {"type":"ping","topic":"","seq":0,"ts_exchange":null,"ts_recv":1734200000060,"nonce":7},
+    "error": {"type":"error","topic":"","seq":0,"ts_exchange":null,"ts_recv":1734200000061,"code":"invalid_topic","message":"unknown topic kind"}
+  },
+  "nats_firehose": {
+    "md.trade.BTC-USD": {"type":"trade","symbol":"BTC-USD","price":100001.5,"size":0.25,"seq":101,"ts_exchange":1734200000000,"ts_recv":1734200000042},
+    "md.quote.BTC-USD": {"type":"quote","symbol":"BTC-USD","bid":100001.0,"ask":100002.0,"bid_size":1.5,"ask_size":0.75,"seq":102,"ts_exchange":1734200000001,"ts_recv":1734200000043},
+    "md.bar.BTC-USD.1m": {"type":"bar","symbol":"BTC-USD","tf":"1m","status":"closed","bar":{"ts":1734199980,"open":100000.0,"high":100100.0,"low":99900.0,"close":100050.0,"volume":3.5},"seq":103,"ts_exchange":1734200000000,"ts_recv":1734200000050},
+    "md.status": {"type":"status","feed":"alpaca-crypto","state":"connected","detail":"authenticated","seq":1,"ts_recv":1734200000055,"symbol":""}
+  }
+}

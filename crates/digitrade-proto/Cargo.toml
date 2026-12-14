@@ -1,0 +1,18 @@
+[package]
+name = "digitrade-proto"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "digitrade_proto"
+
+# This crate is the shared protocol contract. Keep runtime dependencies
+# limited to serde so scanning, desktop, and wasm consumers can pin it without
+# pulling in a transport stack.
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

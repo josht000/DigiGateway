@@ -1,1 +1,81 @@
 # DigiGateway
+
+DigiGateway is the DigiTrade market-data gateway. It owns vendor connections,
+fans normalized market data out to local clients over protocol v1 websockets,
+and publishes the NATS `md.*` firehose consumed by the scan engine.
+
+## Quickstart (local crypto live)
+
+1. Ensure NATS is running:
+
+   bash C:/data/trading/servers/_infra/start-infra.sh
+
+2. Copy `.env.example` to `.env`. To use the existing local Alpaca keys without
+   copying secrets into this repository, keep this line in `.env`:
+
+   DIGITRADE_GATEWAY_ALPACA_ENV_FILE=C:/data/trading/digitrade/.env
+
+3. Run:
+
+   cargo run --release
+
+4. Check the service:
+
+   curl http://127.0.0.1:8081/healthz
+   curl http://127.0.0.1:8081/metrics
+
+The bearer token is generated at `config/gateway-token.txt` unless
+`DIGITRADE_GATEWAY_TOKEN` is set. Do not commit the token file or `.env`.
+
+## Protocol v1 client sketch
+
+Connect to `ws://127.0.0.1:8081/v1/stream`. Browser clients must use an exact
+origin in `DIGITRADE_GATEWAY_ALLOWED_ORIGINS`; non-browser clients may omit an
+Origin header. The first websocket text frame must be:
+
+{"type":"hello","protocol":1,"token":"<gateway-token>","client":"my-client"}
+
+Then subscribe:
+
+{"type":"sub","topics":[{"topic":"trades.BTC/USD"},{"topic":"bars.BTC/USD.1m"}]}
+
+Topics are `bars.{sym}.{tf}`, `trades.{sym}`, `quotes.{sym}`, and
+`depth.{sym}`. Server market-data frames are snapshots or deltas carrying
+`topic`, `seq`, `ts_exchange`, and `ts_recv`. Reconnect with
+`resume_from` set to the last sequence seen for each topic.
+
+Canonical examples live in `contracts/protocol_v1_examples.json`.
+
+## Replay a recording
+
+Replayer support is part of GW-09 and is under active implementation. The
+intended command is:
+
+cargo run --release -- replay recordings/sample-crypto.ndjson.gz --speed 4
+
+The replayer preserves recorded exchange timestamps and relative timing while
+serving the normal live protocol and NATS firehose.
+
+## Repository layout
+
+- `crates/digitrade-proto` — shared serde-only protocol types.
+- `src/config.rs` — environment/config loading and token/origin validation.
+- `src/server.rs` — health, metrics, authentication, and websocket surface.
+- `contracts/` — cross-service examples copied to `_infra/contracts/`.
+- `STATUS.md` — milestone state and verification evidence.
+
+## Validation
+
+Before milestone commits run:
+
+cargo fmt -p digitrade-gateway -p digitrade-proto -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+Do not use `cargo fmt --all` here: because the gateway path-depends on the
+read-only DigiTrade checkout, unscoped rustfmt can wander into that external
+workspace. The package-scoped command above is mandatory.
+
+Never commit live Alpaca key values. Vendor errors are surfaced as feed status
+and protocol errors; the service never substitutes fixture data for failed live
+credentials.
