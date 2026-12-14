@@ -1,0 +1,169 @@
+{
+  "first": {
+    "counts": {
+      "hello": 1,
+      "snapshot": 3,
+      "delta": 130
+    },
+    "errors": [],
+    "serverHello": {
+      "type": "hello",
+      "topic": "",
+      "seq": 0,
+      "ts_exchange": null,
+      "ts_recv": 1797241488457,
+      "protocol": 1,
+      "server": "digitrade-gateway",
+      "session": "c1-1797241488457"
+    },
+    "snapshots": [
+      {
+        "topic": "bars.BTC/USD.1m",
+        "seq": 2,
+        "bars": 1,
+        "forming": false,
+        "quote": false
+      },
+      {
+        "topic": "quotes.BTC/USD",
+        "seq": 435,
+        "forming": false,
+        "quote": true
+      },
+      {
+        "topic": "trades.BTC/USD",
+        "seq": 1,
+        "forming": false,
+        "quote": false,
+        "trades": 1
+      }
+    ],
+    "topicState": {
+      "bars.BTC/USD.1m": 2,
+      "quotes.BTC/USD": 565,
+      "trades.BTC/USD": 1
+    }
+  },
+  "resumed": {
+    "counts": {
+      "hello": 1,
+      "delta": 35
+    },
+    "errors": [],
+    "resumeFrom": {
+      "bars.BTC/USD.1m": 2,
+      "quotes.BTC/USD": 565,
+      "trades.BTC/USD": 1
+    },
+    "firstMessages": [
+      {
+        "type": "hello",
+        "topic": "",
+        "seq": 0,
+        "ts_exchange": null,
+        "ts_recv": 1797241495457,
+        "protocol": 1,
+        "server": "digitrade-gateway",
+        "session": "c2-1797241495457"
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 566,
+        "ts_exchange": 1797233042971,
+        "ts_recv": 1797233042848,
+        "delta": {
+          "kind": "quote",
+          "bid": 47302.03,
+          "ask": 47318.93,
+          "bid_size": 0.00200262,
+          "ask_size": 0.00099455
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 567,
+        "ts_exchange": 1797233042971,
+        "ts_recv": 1797233042849,
+        "delta": {
+          "kind": "quote",
+          "bid": 47305.357,
+          "ask": 47318.93,
+          "bid_size": 0.00100385,
+          "ask_size": 0.00099455
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 568,
+        "ts_exchange": 1797233042971,
+        "ts_recv": 1797233042891,
+        "delta": {
+          "kind": "quote",
+          "bid": 47305.357,
+          "ask": 47319.2,
+          "bid_size": 0.00100385,
+          "ask_size": 0.00200443
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 569,
+        "ts_exchange": 1797233042971,
+        "ts_recv": 1797233042891,
+        "delta": {
+          "kind": "quote",
+          "bid": 47305.357,
+          "ask": 47319.55,
+          "bid_size": 0.00100385,
+          "ask_size": 0.00100534
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 570,
+        "ts_exchange": 1797233045196,
+        "ts_recv": 1797233045073,
+        "delta": {
+          "kind": "quote",
+          "bid": 47304.57,
+          "ask": 47319.55,
+          "bid_size": 0.001985,
+          "ask_size": 0.00100534
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 571,
+        "ts_exchange": 1797233045196,
+        "ts_recv": 1797233045073,
+        "delta": {
+          "kind": "quote",
+          "bid": 47308.4,
+          "ask": 47319.55,
+          "bid_size": 0.00100923,
+          "ask_size": 0.00100534
+        }
+      },
+      {
+        "type": "delta",
+        "topic": "quotes.BTC/USD",
+        "seq": 572,
+        "ts_exchange": 1797233045196,
+        "ts_recv": 1797233045074,
+        "delta": {
+          "kind": "quote",
+          "bid": 47308.4,
+          "ask": 47323.149,
+          "bid_size": 0.00100923,
+          "ask_size": 0.00201
+        }
+      }
+    ]
+  }
+}

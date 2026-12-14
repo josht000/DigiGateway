@@ -82,6 +82,10 @@ async fn run_client(
     let writer = tokio::spawn(async move {
         let mut ping = tokio::time::interval(std::time::Duration::from_secs(15));
         ping.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        // tokio::time::interval fires once immediately. Consume that tick so a
+        // control ping cannot race the mandatory hello/snapshot ordering for a
+        // newly connected protocol client.
+        ping.tick().await;
         loop {
             tokio::select! {
                 msg = writer_queue.pop() => {
