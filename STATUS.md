@@ -25,6 +25,13 @@ Updated continuously by the implementing agent. Times are local host times.
 - NATS firehose subjects and payload shapes are implemented as `digitrade_proto::FirehoseMessage`; serialization tests pin the examples in `wire_v1.md`.
 - `examples/verify-client.mjs` is a local dependency-free Node protocol verification client.
 - `examples/inspect-recording.rs` summarizes a `.jsonl.zst` recording. `recordings/sample-crypto.jsonl.zst` is a committed 40-second public crypto sample.
+- `docs/replay_interop.md` documents the additive ScanningServer replay-format mapping. `examples/convert-recording.rs` converts gateway `.jsonl.zst` raw-upstream recordings into ScanningServer `.jsonl` / `.jsonl.gz` replay_format_v1 without changing either canonical format.
+
+## ScanningServer replay interop status
+
+Interop is **compatible by transformation**. The gateway recording is raw upstream events plus logical clocks; ScanningServer replay input is NATS subject plus exact wire-v1 payload. The converter maps trades/quotes/status one-to-one, uses clock events only to regenerate bar close/formation events through the same `BarBuilder`, omits depth because wire-v1 has no depth subject, and allocates fresh monotonic per-subject sequence numbers because source recordings do not retain the original NATS publisher sequences. It validates replay_format_v1 version/common fields, nondecreasing `recorded_at`, and per-subject sequence continuity before writing.
+
+Evidence: converting the committed sample produced 121 valid output lines from 441 raw events (322 clock events consumed internally, zero malformed). ScanningServer consumed a gzip conversion with `--replay-speed 0 --replay-max-events 20 --exit-after-replay` and exited 0, reporting `replay input finished count=20`, 19 quotes, and 1 status. The ScanningServer test used alternate metrics port configuration and did not intentionally use canonical integration port 8082.
 
 ## Verification evidence
 

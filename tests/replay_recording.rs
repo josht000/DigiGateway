@@ -44,3 +44,31 @@ async fn replayer_preserves_event_order_and_original_timestamps() {
     }
     task.abort();
 }
+
+#[test]
+fn committed_crypto_sample_converts_to_valid_scanningserver_replay() {
+    let events = read_recording(&PathBuf::from("recordings/sample-crypto.jsonl.zst")).unwrap();
+    let conversion =
+        digitrade_gateway::replay_interop::convert_events(&events, &["30s".into(), "1m".into()])
+            .unwrap();
+    digitrade_gateway::replay_interop::validate_scanning_lines(&conversion.lines).unwrap();
+    assert!(conversion.stats.output_lines > 100);
+    assert!(
+        conversion
+            .lines
+            .iter()
+            .any(|line| line["subject"] == "md.trade.BTC-USD")
+    );
+    assert!(
+        conversion
+            .lines
+            .iter()
+            .any(|line| line["subject"] == "md.quote.BTC-USD")
+    );
+    assert!(
+        conversion
+            .lines
+            .iter()
+            .any(|line| line["subject"] == "md.status")
+    );
+}

@@ -9,6 +9,7 @@ pub mod hub;
 pub mod metrics;
 pub mod nats;
 pub mod recording;
+pub mod replay_interop;
 pub mod server;
 pub mod upstream;
 pub mod watchdog;

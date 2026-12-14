@@ -73,6 +73,13 @@ serving the normal live protocol and NATS firehose. Recordings are enabled with
 `DIGITRADE_GATEWAY_RECORD=1` and written under `recordings/` as
 `session-*.jsonl.zst`.
 
+ScanningServer uses a different replay-input representation. Convert a gateway
+recording without altering the source format:
+
+cargo run --example convert-recording -- recordings/sample-crypto.jsonl.zst target/scanning-replay.jsonl.gz
+
+See `docs/replay_interop.md` for the exact mapping and limitations.
+
 ## Repository layout
 
 - `crates/digitrade-proto` — shared serde-only protocol types.

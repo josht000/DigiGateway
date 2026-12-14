@@ -83,8 +83,15 @@ async fn websocket_hello_subscribe_snapshot_delta_and_disconnect_cleanup() {
             .contains("BTC/USD")
     );
     drop(ws);
-    tokio::time::sleep(std::time::Duration::from_millis(80)).await;
-    assert!(control.0.lock().unwrap().is_empty());
+    let mut cleaned = false;
+    for _ in 0..50 {
+        if control.0.lock().unwrap().is_empty() {
+            cleaned = true;
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    assert!(cleaned, "disconnect did not release upstream interest");
     hub.handle().shutdown().await;
 }
 
