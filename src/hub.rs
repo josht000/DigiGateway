@@ -918,20 +918,29 @@ impl HubActor {
 
     fn record_market_data(&mut self, feed: &str) {
         let now = now_unix_ms();
-        let was_stale = if let Ok(mut health) = self.feed_health.write() {
+        // Flowing market data is the definitive proof of feed health, so any
+        // non-healthy state (Degraded, Stale, or Disconnected) transitions to
+        // Recovered exactly once here. This must not depend on how the
+        // degradation arose: the connection-limit path reports Degraded rather
+        // than Stale, and consumers otherwise never learn that the feed is
+        // healthy again.
+        let was_unhealthy = if let Ok(mut health) = self.feed_health.write() {
             let entry = health.entry(feed.to_owned()).or_default();
-            let was_stale = entry.state == Some(FeedState::Stale);
+            let was_unhealthy = matches!(
+                entry.state,
+                Some(FeedState::Degraded) | Some(FeedState::Stale) | Some(FeedState::Disconnected)
+            );
             entry.last_data_ms = now;
-            if was_stale {
+            if was_unhealthy {
                 entry.state = Some(FeedState::Recovered);
                 entry.detail = "market data resumed".into();
                 entry.last_status_ms = now;
             }
-            was_stale
+            was_unhealthy
         } else {
             false
         };
-        if was_stale {
+        if was_unhealthy {
             self.publish_status(feed, FeedState::Recovered, "market data resumed");
         }
     }
@@ -1207,14 +1216,25 @@ impl HubActor {
         let now = now_unix_ms();
         if let Ok(mut health) = self.feed_health.write() {
             let entry = health.entry(feed.to_owned()).or_default();
-            // Transport authentication alone does not prove that a stale feed
-            // has recovered. Preserve Stale across Connected until the first
-            // real trade/quote/depth event arrives; record_market_data then
-            // emits the contracted Recovered transition. This matters when a
-            // vendor websocket reconnects quickly but market data remains absent.
-            let preserve_stale =
-                state == FeedState::Connected && entry.state == Some(FeedState::Stale);
-            if !preserve_stale {
+            // Transport authentication alone does not prove that an unhealthy
+            // feed has recovered. Preserve any non-healthy state (Degraded,
+            // Stale, or Disconnected) across Connected until the first real
+            // trade/quote/depth event arrives; record_market_data then emits
+            // the contracted Recovered transition. This matters when a vendor
+            // websocket reconnects quickly but market data remains absent, and
+            // when re-authentication follows a connection-limit Degraded period:
+            // without the preservation, Connected would overwrite Degraded
+            // before the first data arrives and the recovery would never be
+            // published. The raw Connected status is still forwarded to
+            // consumers below; only the health-registry transition is deferred.
+            let preserve_unhealthy = state == FeedState::Connected
+                && matches!(
+                    entry.state,
+                    Some(FeedState::Degraded)
+                        | Some(FeedState::Stale)
+                        | Some(FeedState::Disconnected)
+                );
+            if !preserve_unhealthy {
                 entry.state = Some(state);
                 entry.detail = detail.to_owned();
                 entry.last_status_ms = now;
@@ -1482,6 +1502,105 @@ mod tests {
             .unwrap();
         assert!(resumed.snapshot.is_some());
         assert_eq!(resumed.baseline_seq, 40);
+        handle.shutdown().await;
+    }
+
+    /// Regression test for the connection-limit recovery gap: a feed degraded
+    /// by Alpaca's 406 connection-limit cycle must publish exactly one
+    /// Recovered status when market data resumes, even though re-authentication
+    /// reports Connected before the first data arrives. Previously recovery was
+    /// only published from Stale, so consumers mirroring md.status stayed
+    /// degraded forever while live data flowed.
+    async fn recv_status(rx: &mut broadcast::Receiver<Arc<ServerMessage>>) -> Arc<ServerMessage> {
+        loop {
+            match tokio::time::timeout(Duration::from_secs(1), rx.recv()).await {
+                Ok(Ok(message)) => return message,
+                Ok(Err(broadcast::error::RecvError::Lagged(_))) => continue,
+                other => panic!("expected status message, got {other:?}"),
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn degraded_feed_publishes_exactly_one_recovered_when_data_resumes() {
+        let (hub, _control, _backfill_rx) = test_hub();
+        let handle = hub.handle();
+        let mut status_rx = handle.subscribe_status();
+        let feed = crate::upstream::CRYPTO_FEED;
+        let upstream = hub.upstream_sender();
+        let status_event = |state: FeedState, detail: &str| MarketEvent::Status {
+            feed,
+            state,
+            detail: detail.into(),
+            ts_recv: 1,
+        };
+        let trade_event = |price: f64| MarketEvent::Trade {
+            feed,
+            symbol: "BTC/USD".into(),
+            price,
+            size: 1.0,
+            ts_exchange: Some(1_700_000_000_000),
+            ts_recv: 1_700_000_000_010,
+        };
+
+        // Alpaca connection-limit cycle marks the feed degraded.
+        upstream
+            .send(status_event(
+                FeedState::Degraded,
+                "connection limit: connection limit exceeded",
+            ))
+            .await
+            .unwrap();
+        // Re-authentication reports Connected before any data has flowed.
+        upstream
+            .send(status_event(FeedState::Connected, "authenticated"))
+            .await
+            .unwrap();
+        // Market data resumes.
+        upstream.send(trade_event(100.0)).await.unwrap();
+        // Further data must not re-publish recovery.
+        upstream.send(trade_event(101.0)).await.unwrap();
+
+        let first = recv_status(&mut status_rx).await;
+        match &*first {
+            ServerMessage::Status {
+                feed: got,
+                state,
+                detail,
+                ..
+            } => {
+                assert_eq!(got, feed);
+                assert_eq!(*state, FeedState::Degraded);
+                assert!(detail.contains("connection limit"));
+            }
+            other => panic!("expected status, got {other:?}"),
+        }
+        let second = recv_status(&mut status_rx).await;
+        match &*second {
+            ServerMessage::Status { state, .. } => assert_eq!(*state, FeedState::Connected),
+            other => panic!("expected status, got {other:?}"),
+        }
+        let third = recv_status(&mut status_rx).await;
+        match &*third {
+            ServerMessage::Status {
+                feed: got,
+                state,
+                detail,
+                ..
+            } => {
+                assert_eq!(got, feed);
+                assert_eq!(*state, FeedState::Recovered);
+                assert_eq!(detail, "market data resumed");
+            }
+            other => panic!("expected status, got {other:?}"),
+        }
+        // The second trade must not produce another recovery publication.
+        assert!(
+            tokio::time::timeout(Duration::from_millis(250), status_rx.recv())
+                .await
+                .is_err(),
+            "no further status should be published after the single recovery"
+        );
         handle.shutdown().await;
     }
 

@@ -1,0 +1,8 @@
+1797252685862 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797252776211 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797252866429 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797252956765 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797253046991 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797253137216 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797253227583 alpaca-crypto Degraded connection limit: connection limit exceeded
+1797253317827 alpaca-crypto Connected authenticated
