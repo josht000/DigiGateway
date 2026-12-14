@@ -266,6 +266,16 @@ type WsStream =
 type WsWrite = futures_util::stream::SplitSink<WsStream, tokio_tungstenite::tungstenite::Message>;
 type WsRead = futures_util::stream::SplitStream<WsStream>;
 
+// Alpaca's official SDKs use a 10 s websocket keepalive. Matching that cadence
+// is cheap and avoids marginal keepalive behavior on quiet overnight crypto
+// subscriptions. Tungstenite still answers server pings automatically; these
+// client-initiated pings additionally exercise half-open TCP detection.
+const UPSTREAM_PING_INTERVAL: Duration = Duration::from_secs(10);
+// Alpaca documents roughly 90 s before a partially dead websocket releases the
+// single per-account stream slot. Retrying every 15 s only produces a noisy
+// run of expected 406 responses; wait out the documented expiry window.
+const CONNECTION_LIMIT_BACKOFF: Duration = Duration::from_secs(90);
+
 struct Connection {
     write: WsWrite,
     read: WsRead,
@@ -447,7 +457,7 @@ async fn feed_worker(
 ) {
     let mut backoff = ExponentialBackoff::new();
     let mut connection: Option<Connection> = None;
-    let mut ping = interval(Duration::from_secs(20));
+    let mut ping = interval(UPSTREAM_PING_INTERVAL);
     ping.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
 
     loop {
@@ -524,6 +534,7 @@ async fn feed_worker(
                 if changed.is_err() { break; }
             }
             _ = ping.tick() => {
+                metrics.inc("digigateway_upstream_ping_sent_total", &[("feed", feed.name())]);
                 if let Err(error) = socket.write.send(tokio_tungstenite::tungstenite::Message::Ping(Vec::new().into())).await {
                     tracing::warn!(feed = feed.name(), error = %error, "upstream ping failed");
                     disconnect = true;
@@ -561,7 +572,7 @@ async fn feed_worker(
                                 AlpacaSignal::ConnectionLimit(message) => {
                                     tracing::warn!(feed = feed.name(), error = %message, "upstream connection limit");
                                     send_status(&events, feed, FeedState::Degraded, format!("connection limit: {message}")).await;
-                                    backoff.penalize(Duration::from_secs(15));
+                                    backoff.penalize(CONNECTION_LIMIT_BACKOFF);
                                     disconnect = true;
                                 }
                                 AlpacaSignal::ServerError(message) => {
@@ -571,9 +582,13 @@ async fn feed_worker(
                             }
                         }
                     }
-                    Some(Ok(tokio_tungstenite::tungstenite::Message::Ping(_)))
-                    | Some(Ok(tokio_tungstenite::tungstenite::Message::Pong(_)))
-                    | Some(Ok(tokio_tungstenite::tungstenite::Message::Binary(_)))
+                    Some(Ok(tokio_tungstenite::tungstenite::Message::Ping(_))) => {
+                        metrics.inc("digigateway_upstream_ping_received_total", &[("feed", feed.name())]);
+                    }
+                    Some(Ok(tokio_tungstenite::tungstenite::Message::Pong(_))) => {
+                        metrics.inc("digigateway_upstream_pong_received_total", &[("feed", feed.name())]);
+                    }
+                    Some(Ok(tokio_tungstenite::tungstenite::Message::Binary(_)))
                     | Some(Ok(tokio_tungstenite::tungstenite::Message::Frame(_))) => {}
                     Some(Ok(tokio_tungstenite::tungstenite::Message::Close(close))) => {
                         tracing::warn!(feed = feed.name(), close = ?close, "upstream websocket closed");
