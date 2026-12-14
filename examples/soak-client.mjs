@@ -318,7 +318,13 @@ const final = {
   rssEndBytes: rssValues.at(-1) || null,
   rssMaxBytes: rssValues.length ? Math.max(...rssValues) : null,
   rssGrowthBytes: rssValues.length > 1 ? rssValues.at(-1) - rssValues[0] : null,
-  pass: state.errors.length === 0 && state.malformed === 0 && state.duplicateDeltas === 0 && state.snapshotInconsistencies === 0,
+  pass: state.errors.length === 0
+    && state.malformed === 0
+    && state.duplicateDeltas === 0
+    && state.snapshotInconsistencies === 0
+    && state.sequenceGapEvents === 0
+    && state.sequenceGapMissing === 0
+    && state.outOfOrderDeltas === 0,
 };
 write(final);
 fs.closeSync(outFd);
