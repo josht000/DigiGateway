@@ -1,0 +1,1 @@
+Stopping orphaned pre-integration DigiTrade-gateway test process PID26724 from digitrade-wt/chart-timeframe-20261210 because it is contending for the single Alpaca crypto stream and repeatedly forcing coordinator 8081 into connection-limit stale/recovered churn.

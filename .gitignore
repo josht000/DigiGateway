@@ -14,3 +14,5 @@ soak_artifacts/*copy*.zst
 soak_artifacts/recording-gateway-*.log
 soak_artifacts/*.console.log
 soak_artifacts/*.pid
+soak_artifacts/overnight-recording-checkpoint.err
+soak_artifacts/overnight-recording-checkpoint.jsonl.zst
