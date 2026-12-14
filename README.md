@@ -49,9 +49,15 @@ verification client exercises hello, subscriptions, snapshots, live deltas, and
 resume:
 
 node examples/verify-client.mjs ws://127.0.0.1:8081/v1/stream "$(cat config/gateway-token.txt)"
-nInspect a recording:
 
- cargo run --example inspect-recording -- recordings/sample-crypto.jsonl.zst
+Inspect a recording:
+
+cargo run --example inspect-recording -- recordings/sample-crypto.jsonl.zst
+
+Snapshot or trim an actively growing recording into a complete footer-finalized
+artifact without stopping the writer (the input is never modified):
+
+cargo run --example snapshot-recording -- recordings/sample-crypto.jsonl.zst target/sample-snapshot.jsonl.zst 30
 
 ## Replay a recording
 

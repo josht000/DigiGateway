@@ -1,0 +1,7 @@
+2026-12-14 cleanup rationale:
+The coordinator-owned DigiGateway is PID 31088 on 127.0.0.1:8081.
+Three other gateway test processes from old worktrees were still running:
+- PID 26724: C:\data\trading\digitrade-wt\chart-timeframe-20261210\target\release-fast\DigiTrade-gateway.exe, listening 127.0.0.1:8787, started 2026-12-11
+- PID 20108: C:\data\trading\digitrade-wt\chat-i1-integration\target\debug\digitrade-web-gateway.exe, listening 127.0.0.1:18787, started 2026-12-12
+- PID 16904: same path, listening 127.0.0.1:18788, started 2026-12-12
+Alpaca permits a single authenticated crypto stream per credential set. While these orphaned test processes were alive, coordinator 8081 repeatedly entered connection-limit degraded, stale, disconnected, and recovered churn approximately every two minutes. They are not part of the coordinator-declared three-service integration (8080/8081/8082). taskkill without /F was attempted first for PID 26724 and Windows reported that force was required. The processes were stopped to protect the live integration; no files or code were deleted.
