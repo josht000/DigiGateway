@@ -1,0 +1,1 @@
+input_events=99214 output_lines=27093 skipped_clock=72430 skipped_depth=0 malformed=0 output=soak_artifacts/overnight-recording-checkpoint.scan.jsonl.gz
