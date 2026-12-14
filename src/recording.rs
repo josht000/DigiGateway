@@ -4,7 +4,7 @@ use crate::upstream::{CRYPTO_FEED, DepthUpdate, MarketEvent};
 use digitrade_proto::{DepthLevel, FeedState};
 use serde_json::{Value, json};
 use std::fs::File;
-use std::io::{BufWriter, Read, Write};
+use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -78,6 +78,30 @@ pub fn spawn_recorder(
         Ok(path)
     });
     RecordingHandle { cancel, task }
+}
+
+/// Write a complete, footer-finalized recording. Used by snapshot/trim tools
+/// when producing bounded regression assets from an actively growing capture.
+pub fn write_recording(path: &Path, events: &[MarketEvent]) -> Result<(), String> {
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(parent).map_err(|e| format!("create {}: {e}", parent.display()))?;
+    }
+    let file = File::create(path).map_err(|e| format!("create {}: {e}", path.display()))?;
+    let mut encoder = zstd::stream::write::Encoder::new(BufWriter::new(file), 3)
+        .map_err(|e| format!("zstd encoder: {e}"))?;
+    write_line(
+        &mut encoder,
+        &json!({"format": RECORDING_FORMAT, "version": RECORDING_VERSION}),
+    )?;
+    for event in events {
+        write_line(&mut encoder, &encode_event(event))?;
+    }
+    encoder
+        .finish()
+        .map_err(|e| format!("recording finish: {e}"))?;
+    Ok(())
 }
 
 fn write_line(writer: &mut impl Write, value: &Value) -> Result<(), String> {
@@ -267,6 +291,89 @@ pub fn read_recording(path: &Path) -> Result<Vec<MarketEvent>, String> {
             decode_event(&value).map_err(|e| format!("recording line {}: {e}", index + 2))
         })
         .collect()
+}
+
+#[derive(Clone, Debug)]
+pub struct LenientRecordingRead {
+    pub events: Vec<MarketEvent>,
+    pub complete_event_lines: usize,
+    pub truncated_final_line: bool,
+    pub decode_error: Option<String>,
+}
+
+/// Decode every complete JSON event line available from a recording, tolerating
+/// a missing zstd footer/truncated tail. This is intentionally separate from
+/// strict `read_recording`: canonical replay and tests must reject incomplete
+/// files, while operations need a safe way to snapshot an actively growing
+/// coordinator-owned capture without disturbing its process.
+pub fn read_recording_lenient(path: &Path) -> Result<LenientRecordingRead, String> {
+    let file = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
+    let decoder =
+        zstd::stream::read::Decoder::new(file).map_err(|e| format!("zstd decoder: {e}"))?;
+    let mut reader = BufReader::new(decoder);
+    let mut line = String::new();
+    let mut decode_error = None;
+    let header_len = match reader.read_line(&mut line) {
+        Ok(len) => len,
+        Err(error) => {
+            decode_error = Some(error.to_string());
+            0
+        }
+    };
+    if header_len == 0 || !line.ends_with('\n') {
+        return Err(format!(
+            "recording header incomplete{}",
+            decode_error
+                .as_deref()
+                .map(|e| format!(": {e}"))
+                .unwrap_or_default()
+        ));
+    }
+    let header: Value =
+        serde_json::from_str(line.trim_end()).map_err(|e| format!("recording header JSON: {e}"))?;
+    if header.get("format").and_then(Value::as_str) != Some(RECORDING_FORMAT)
+        || header.get("version").and_then(Value::as_u64) != Some(u64::from(RECORDING_VERSION))
+    {
+        return Err("unsupported recording format/version".into());
+    }
+
+    let mut events = Vec::new();
+    let mut complete_event_lines = 0usize;
+    let mut truncated_final_line = false;
+    loop {
+        line.clear();
+        match reader.read_line(&mut line) {
+            Ok(0) => break,
+            Ok(_) => {
+                if !line.ends_with('\n') {
+                    truncated_final_line = !line.trim().is_empty();
+                    break;
+                }
+                let text = line.trim_end();
+                if text.is_empty() {
+                    continue;
+                }
+                let value: Value = serde_json::from_str(text).map_err(|e| {
+                    format!("recording line {} JSON: {e}", complete_event_lines + 2)
+                })?;
+                events
+                    .push(decode_event(&value).map_err(|e| {
+                        format!("recording line {}: {e}", complete_event_lines + 2)
+                    })?);
+                complete_event_lines += 1;
+            }
+            Err(error) => {
+                decode_error = Some(error.to_string());
+                break;
+            }
+        }
+    }
+    Ok(LenientRecordingRead {
+        events,
+        complete_event_lines,
+        truncated_final_line,
+        decode_error,
+    })
 }
 
 fn event_time(event: &MarketEvent) -> i64 {

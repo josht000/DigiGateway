@@ -8,3 +8,9 @@ recordings/tmp/
 # Small public-market-data samples named sample-*.jsonl.zst are commitable.
 artifacts/
 target-chaos/
+recordings/overnight-session/
+recordings/large/
+soak_artifacts/*copy*.zst
+soak_artifacts/recording-gateway-*.log
+soak_artifacts/*.console.log
+soak_artifacts/*.pid
