@@ -1,0 +1,43 @@
+{
+  "input": "soak_artifacts/soak-8081-main.jsonl",
+  "complete": false,
+  "elapsedSec": 7211,
+  "artifactEvents": 1153,
+  "topics": 24,
+  "messages": 12497,
+  "snapshots": 114,
+  "deltas": 11539,
+  "reconnects": 12,
+  "sequenceGapEvents": 0,
+  "sequenceGapMissing": 0,
+  "duplicateDeltas": 0,
+  "malformed": 0,
+  "snapshotInconsistencies": 0,
+  "protocolErrors": 1,
+  "latencyCount": 11539,
+  "latencyMaxMs": 666,
+  "latencyBuckets": {
+    "le10": 10828,
+    "le50": 14,
+    "le250": 1,
+    "le1000": 5,
+    "gt1000": 0,
+    "negative": 691
+  },
+  "rssStartBytes": 28368896,
+  "rssEndBytes": 31088640,
+  "rssMaxBytes": 31141888,
+  "rssGrowthBytes": 2719744,
+  "statusCounts": {
+    "degraded": 306,
+    "stale": 406,
+    "connected": 48,
+    "recovered": 48,
+    "disconnected": 53
+  },
+  "checkpoints": 24,
+  "progressEvents": 242,
+  "sequenceIntegrityPass": true,
+  "integrityPass": false,
+  "pass": null
+}

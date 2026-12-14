@@ -19,3 +19,4 @@ soak_artifacts/overnight-recording-checkpoint.jsonl.zst
 recordings/overnight-paper-session/
 soak_artifacts/overnight-convert.err
 soak_artifacts/overnight-replay-verify.err
+soak_artifacts/overnight-final-*.err

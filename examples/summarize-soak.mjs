@@ -58,6 +58,11 @@ const summary = {
   statusCounts,
   checkpoints: checkpoints.length,
   progressEvents: progress.length,
+  sequenceIntegrityPass: (final?.sequenceGapEvents ?? latest.sequenceGapEvents ?? gaps) === 0
+    && (final?.sequenceGapMissing ?? latest.sequenceGapMissing ?? 0) === 0
+    && (final?.duplicateDeltas ?? latest.duplicateDeltas ?? duplicates) === 0
+    && (final?.malformed ?? latest.malformed ?? 0) === 0
+    && (final?.snapshotInconsistencies ?? latest.snapshotInconsistencies ?? 0) === 0,
   integrityPass: (final?.sequenceGapEvents ?? latest.sequenceGapEvents ?? gaps) === 0
     && (final?.sequenceGapMissing ?? latest.sequenceGapMissing ?? 0) === 0
     && (final?.duplicateDeltas ?? latest.duplicateDeltas ?? duplicates) === 0

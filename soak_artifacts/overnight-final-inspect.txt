@@ -1,0 +1,1 @@
+events=125942 first=1797232800841 last=1797244844785 span_ms=12043944 counts={"clock": 94908, "quote": 30510, "status": 411, "trade": 113} symbols={"BCH/USD", "BTC/USD", "DOGE/USD", "ETH/USD", "LTC/USD", "SOL/USD"}

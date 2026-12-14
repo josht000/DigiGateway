@@ -1,0 +1,23 @@
+[2m2026-12-14T10:41:18.627366Z[0m [32m INFO[0m [2mdigitrade_scand::metrics[0m[2m:[0m metrics/health endpoint listening [3mbind[0m[2m=[0m127.0.0.1:18084
+[2m2026-12-14T10:41:18.653873Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "alert_outbox" already exists, skipping
+[2m2026-12-14T10:41:18.683154Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "alert_outbox_unpublished_idx" already exists, skipping
+[2m2026-12-14T10:41:18.683802Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "rule_trigger_state" already exists, skipping
+[2m2026-12-14T10:41:18.684713Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "deliveries" already exists, skipping
+[2m2026-12-14T10:41:18.685463Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "deliveries_due_idx" already exists, skipping
+[2m2026-12-14T10:41:18.685884Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "delivery_attempts" already exists, skipping
+[2m2026-12-14T10:41:18.836797Z[0m [32m INFO[0m [2masync_nats::connector[0m[2m:[0m connected successfully [3mserver[0m[2m=[0m4222 [3mmax_payload[0m[2m=[0m1048576
+[2m2026-12-14T10:41:18.836924Z[0m [32m INFO[0m [2mdigitrade_scand::ingest[0m[2m:[0m connected to NATS [3murl[0m[2m=[0mnats://127.0.0.1:4222
+[2m2026-12-14T10:41:18.836982Z[0m [32m INFO[0m [2masync_nats[0m[2m:[0m event: connected
+[2m2026-12-14T10:41:18.837459Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m initial rule index loaded [3mrules[0m[2m=[0m0
+[2m2026-12-14T10:41:18.857254Z[0m [32m INFO[0m [2mdigitrade_scand::worker[0m[2m:[0m market-data status [3mfeed[0m[2m=[0malpaca-crypto [3mstate[0m[2m=[0mconnected [3mdetail[0m[2m=[0mauthenticated
+[2m2026-12-14T10:41:18.857303Z[0m [32m INFO[0m [2mdigitrade_scand::worker[0m[2m:[0m market-data status [3mfeed[0m[2m=[0malpaca-crypto [3mstate[0m[2m=[0mconnected [3mdetail[0m[2m=[0mauthenticated
+[2m2026-12-14T10:41:18.857272Z[0m [32m INFO[0m [2mdigitrade_scand::worker[0m[2m:[0m market-data status [3mfeed[0m[2m=[0malpaca-crypto [3mstate[0m[2m=[0mconnected [3mdetail[0m[2m=[0mauthenticated
+[2m2026-12-14T10:41:18.857254Z[0m [32m INFO[0m [2mdigitrade_scand::worker[0m[2m:[0m market-data status [3mfeed[0m[2m=[0malpaca-crypto [3mstate[0m[2m=[0mconnected [3mdetail[0m[2m=[0mauthenticated
+[2m2026-12-14T10:41:18.865997Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m market-data rate [3msymbol[0m[2m=[0mBTC-USD [3mevents_per_sec[0m[2m=[0m7302.723607339751
+[2m2026-12-14T10:41:18.866014Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m replay input finished [3mcount[0m[2m=[0m100
+[2m2026-12-14T10:41:18.866026Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m market-data rate [3msymbol[0m[2m=[0mETH-USD [3mevents_per_sec[0m[2m=[0m2879.9473381058174
+[2m2026-12-14T10:41:19.622601Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m worker stopped [3mshard[0m[2m=[0m3 [3mevents[0m[2m=[0m1 [3malerts[0m[2m=[0m0
+[2m2026-12-14T10:41:19.622880Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m worker stopped [3mshard[0m[2m=[0m0 [3mevents[0m[2m=[0m1 [3malerts[0m[2m=[0m0
+[2m2026-12-14T10:41:19.623189Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m worker stopped [3mshard[0m[2m=[0m1 [3mevents[0m[2m=[0m100 [3malerts[0m[2m=[0m0
+[2m2026-12-14T10:41:19.623255Z[0m [32m INFO[0m [2mdigitrade_scand::app[0m[2m:[0m worker stopped [3mshard[0m[2m=[0m2 [3mevents[0m[2m=[0m1 [3malerts[0m[2m=[0m0
+[2m2026-12-14T10:41:19.624326Z[0m [32m INFO[0m [2mdigitrade_scand[0m[2m:[0m digitrade-scand stopped [3mtrades[0m[2m=[0m0 [3mquotes[0m[2m=[0m99 [3mbars[0m[2m=[0m0 [3mstatuses[0m[2m=[0m1
