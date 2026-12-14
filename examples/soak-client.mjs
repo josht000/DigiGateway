@@ -2,15 +2,18 @@
 // Multi-symbol protocol-v1 soak harness.
 //
 // Usage:
-//   node examples/soak-client.mjs ws://127.0.0.1:18081/v1/stream <token> <durationSec> <output.jsonl> [serverPid] [reconnectSec]
+//   node examples/soak-client.mjs ws://127.0.0.1:8081/v1/stream <token> <durationSec> <output.jsonl> [serverPid] [reconnectSec]
 //
-// IMPORTANT: canonical integration ports 8080/8081/8082 may be used by the
-// coordinator. Run this harness against an alternate gateway port such as 18081.
+// The harness is client-side-only and therefore can safely attach to the
+// coordinator-owned gateway on 8081 when explicitly pointed there. Do not start
+// a second server on canonical integration ports 8080/8081/8082.
 //
-// Subscribes to 12 chart topics (6 crypto symbols x 30s/1m bars) plus the six
-// corresponding raw-trade topics. Emits newline-delimited JSON progress events
-// and a final type="final" summary. Sequence gaps are counted, not hidden;
-// reconnects use per-topic resume_from and validate no duplicate deltas.
+// Subscribes to the 12-chart-equivalent workload (6 crypto symbols x 30s/1m
+// bars) plus the six corresponding raw-trade topics. Set SOAK_INCLUDE_QUOTES=1
+// to add six quote topics as supplemental high-frequency sequence validation.
+// Emits newline-delimited JSON progress/checkpoint events and fsyncs every
+// event so evidence survives session termination. Sequence gaps are counted,
+// not hidden; reconnects use per-topic resume_from and validate no duplicates.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,14 +30,19 @@ const reconnectSec = Number(process.argv[7] || 300);
 
 const symbols = (process.env.SOAK_SYMBOLS || 'BTC/USD,ETH/USD,SOL/USD,DOGE/USD,LTC/USD,BCH/USD')
   .split(',').map(s => s.trim()).filter(Boolean);
+const includeQuotes = process.env.SOAK_INCLUDE_QUOTES === '1';
 const topics = symbols.flatMap(symbol => [
   `bars.${symbol}.30s`,
   `bars.${symbol}.1m`,
   `trades.${symbol}`,
+  ...(includeQuotes ? [`quotes.${symbol}`] : []),
 ]);
+const checkpointSec = Number(process.env.SOAK_CHECKPOINT_SEC || 300);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-const out = fs.createWriteStream(outputPath, { flags: 'a' });
+// Synchronous writes + fsync are intentional. This harness exists to preserve
+// evidence even if the agent session or terminal disappears unexpectedly.
+const outFd = fs.openSync(outputPath, 'a');
 const started = Date.now();
 const state = {
   messages: 0,
@@ -43,6 +51,7 @@ const state = {
   statuses: 0,
   errors: [],
   reconnects: 0,
+  unexpectedDisconnects: 0,
   topicCounts: {},
   topicLastSeq: {},
   topicSawSnapshot: {},
@@ -59,7 +68,8 @@ const state = {
 };
 
 function write(event) {
-  out.write(JSON.stringify({ ts: Date.now(), ...event }) + '\n');
+  fs.writeSync(outFd, JSON.stringify({ ts: Date.now(), ...event }) + '\n');
+  fs.fsyncSync(outFd);
 }
 
 function latency(ms) {
@@ -183,25 +193,49 @@ write({
   url,
   durationSec,
   reconnectSec,
+  checkpointSec,
+  includeQuotes,
   symbols,
   topics,
-  note: 'uses alternate port; do not run against coordinator canonical ports while integration is active',
+  note: 'client-only harness; safe for coordinator gateway only because it starts no server process',
 });
 
-let local = await openOnce();
+async function openResilient(resume = null) {
+  let lastError = null;
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    try {
+      return await openOnce(resume);
+    } catch (error) {
+      lastError = error;
+      write({ type: 'connect_retry', attempt, error: String(error) });
+      await new Promise(resolve => setTimeout(resolve, Math.min(5000, attempt * 500)));
+    }
+  }
+  throw lastError || new Error('connect retry exhausted');
+}
+
+let local = await openResilient();
 let lastProgress = Date.now();
 let lastReconnect = Date.now();
+let lastCheckpoint = Date.now();
 const end = started + durationSec * 1000;
 
 while (Date.now() < end) {
   await new Promise(resolve => setTimeout(resolve, 1000));
   const now = Date.now();
-  if (reconnectSec > 0 && now - lastReconnect >= reconnectSec * 1000) {
+  if (local.closed) {
+    const resume = { ...state.topicLastSeq };
+    state.unexpectedDisconnects++;
+    state.reconnects++;
+    write({ type: 'unexpected_disconnect_reconnect', resume });
+    local = await openResilient(resume);
+    lastReconnect = now;
+  } else if (reconnectSec > 0 && now - lastReconnect >= reconnectSec * 1000) {
     const resume = { ...state.topicLastSeq };
     await closeWs(local);
     state.reconnects++;
     write({ type: 'reconnect_begin', resume });
-    local = await openOnce(resume);
+    local = await openResilient(resume);
     lastReconnect = now;
     write({ type: 'reconnect_complete', resume });
   }
@@ -223,6 +257,35 @@ while (Date.now() < end) {
     });
     lastProgress = now;
   }
+  if (now - lastCheckpoint >= checkpointSec * 1000) {
+    const rssValues = state.rssSamples.map(s => s.rss);
+    write({
+      type: 'checkpoint',
+      elapsedSec: Math.floor((now - started) / 1000),
+      messages: state.messages,
+      snapshots: state.snapshots,
+      deltas: state.deltas,
+      statuses: state.statuses,
+      reconnects: state.reconnects,
+      errors: state.errors.length,
+      malformed: state.malformed,
+      snapshotInconsistencies: state.snapshotInconsistencies,
+      sequenceGapEvents: state.sequenceGapEvents,
+      sequenceGapMissing: state.sequenceGapMissing,
+      duplicateDeltas: state.duplicateDeltas,
+      outOfOrderDeltas: state.outOfOrderDeltas,
+      latencyCount: state.latencyCount,
+      latencyMaxMs: state.latencyMaxMs,
+      latencyBuckets: state.latencyBuckets,
+      rssStartBytes: rssValues[0] || null,
+      rssLatestBytes: rssValues.at(-1) || null,
+      rssMaxBytes: rssValues.length ? Math.max(...rssValues) : null,
+      rssGrowthBytes: rssValues.length > 1 ? rssValues.at(-1) - rssValues[0] : null,
+      topicCounts: state.topicCounts,
+      topicLastSeq: state.topicLastSeq,
+    });
+    lastCheckpoint = now;
+  }
 }
 await closeWs(local);
 
@@ -238,6 +301,7 @@ const final = {
   deltas: state.deltas,
   statuses: state.statuses,
   reconnects: state.reconnects,
+  unexpectedDisconnects: state.unexpectedDisconnects,
   errors: state.errors,
   malformed: state.malformed,
   snapshotInconsistencies: state.snapshotInconsistencies,
@@ -257,6 +321,6 @@ const final = {
   pass: state.errors.length === 0 && state.malformed === 0 && state.duplicateDeltas === 0 && state.snapshotInconsistencies === 0,
 };
 write(final);
-out.end();
+fs.closeSync(outFd);
 console.log(JSON.stringify(final, null, 2));
 process.exitCode = final.pass ? 0 : 2;
