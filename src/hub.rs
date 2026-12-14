@@ -1207,9 +1207,18 @@ impl HubActor {
         let now = now_unix_ms();
         if let Ok(mut health) = self.feed_health.write() {
             let entry = health.entry(feed.to_owned()).or_default();
-            entry.state = Some(state);
-            entry.detail = detail.to_owned();
-            entry.last_status_ms = now;
+            // Transport authentication alone does not prove that a stale feed
+            // has recovered. Preserve Stale across Connected until the first
+            // real trade/quote/depth event arrives; record_market_data then
+            // emits the contracted Recovered transition. This matters when a
+            // vendor websocket reconnects quickly but market data remains absent.
+            let preserve_stale =
+                state == FeedState::Connected && entry.state == Some(FeedState::Stale);
+            if !preserve_stale {
+                entry.state = Some(state);
+                entry.detail = detail.to_owned();
+                entry.last_status_ms = now;
+            }
         }
         let seq_entry = self.status_seq.entry(feed.to_owned()).or_insert(0);
         *seq_entry += 1;

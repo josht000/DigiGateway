@@ -73,8 +73,18 @@ async fn websocket_hello_subscribe_snapshot_delta_and_disconnect_cleanup() {
         })
         .await
         .unwrap();
-    let delta: serde_json::Value =
-        serde_json::from_str(&ws.next().await.unwrap().unwrap().into_text().unwrap()).unwrap();
+    let mut delta = serde_json::Value::Null;
+    for _ in 0..20 {
+        let text = ws.next().await.unwrap().unwrap().into_text().unwrap();
+        if text.is_empty() {
+            continue;
+        }
+        let value: serde_json::Value = serde_json::from_str(&text).unwrap();
+        if value["type"] == "delta" {
+            delta = value;
+            break;
+        }
+    }
     assert_eq!(delta["type"], "delta");
     assert_eq!(delta["seq"], 1);
     assert_eq!(delta["delta"]["price"], 100.0);

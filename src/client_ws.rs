@@ -220,6 +220,11 @@ async fn run_client(
     hub.disconnect(client_id).await;
     queue.close();
     let _ = writer.await;
+    metrics.gauge(
+        "digigateway_client_queue_depth",
+        &[("client", &client_id.to_string())],
+        0.0,
+    );
     Ok(())
 }
 

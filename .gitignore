@@ -7,3 +7,4 @@ recordings/session-*.jsonl.zst
 recordings/tmp/
 # Small public-market-data samples named sample-*.jsonl.zst are commitable.
 artifacts/
+target-chaos/

@@ -43,6 +43,16 @@ Evidence: converting the committed sample produced 121 valid output lines from 4
 - 2026-12-14 client verification: `node examples/verify-client.mjs ...` exited 0. First connection received server hello plus snapshots for `bars.BTC/USD.1m`, `quotes.BTC/USD`, and `trades.BTC/USD`; live deltas followed. Reconnect using per-topic `resume_from` received strictly following quote sequence numbers with no protocol errors.
 - 2026-12-14 live metrics evidence included `digigateway_upstream_auth_total{feed="alpaca-crypto"} 1`, `digigateway_nats_connect_total 1`, nonzero quote/bar publish counters, nonzero backfill bar counters, and `digigateway_tick_to_client_ms_count 19`.
 
+### 2026-12-14 hardening evidence
+
+- ScanningServer interop was committed in `71a2883`; conversion of the committed sample yields 121 valid replay_format_v1 lines from 441 raw events, and ScanningServer consumed gzip replay successfully.
+- Protocol soak/load harnesses are committed in `d95f06e`. Replay load results on loopback: 50/50, 200/200, 500/500, and 1000/1000 clients connected with zero connect failures, zero duplicate deltas, zero sequence gaps, zero queue drops, and zero coalesced overflow. At 1000 clients the replay instance delivered 317426 messages in about 20 measurement seconds plus rampdown at roughly 0.80 process-CPU-seconds per elapsed second; every client received data.
+- Live multi-symbol soak is running against the alternate-port instance on 127.0.0.1:18081. Partial evidence at 1248 s: 153 messages, 114 deltas, zero sequence gaps/missing sequences/duplicates, max observed positive latency 1 ms, and RSS approximately 35.5 MB. This is partial, not the completed 2 h result.
+- Automated fake-upstream chaos passed using `examples/fake-alpaca.rs` and `examples/chaos-upstream.mjs`: disconnected reached the client in 2 ms, stale in 9069 ms (<10 s SLA), and recovered in 1015 ms after upstream restart, with post-recovery deltas. This exposed and fixed two real bugs: disconnected desired feeds previously never escalated to stale, and transport reconnection previously erased stale state before market-data recovery.
+- Automated NATS process restart chaos passed using `examples/chaos-nats.sh`: 5 quotes before restart and 5 after restart, publisher reconnecting through async-nats without gateway restart; publish total reached 267. `natsConnectTotal` counts process-level initial connections, not async-nats internal reconnects.
+- Committed Alpaca fixtures and `docs/rest_differential.md` document vendor crypto semantics. `examples/validate-bars.rs` passed on the committed sample: 1 trade-bearing minute compared, zero missing vendor bars, zero volume/VWAP/envelope violations. Alpaca crypto REST OHLC is quote-influenced, so exact trade-OHLC equality is intentionally not required.
+- Client queue-depth gauges are reset to zero after disconnect cleanup.
+
 ## Decisions
 
 - The service does not mutate process environment variables. It merges config as process env > local `.env` > explicitly configured Alpaca env file. Blank local placeholders do not mask inherited credentials.
@@ -58,8 +68,8 @@ Evidence: converting the committed sample produced 121 valid output lines from 4
 - Equity depth returns an explicit unsupported-topic error until GW-08/IBKR.
 - NATS publish retry preserves process-local ordering on write failure, but core NATS publish is not JetStream acknowledgement; consumers must treat `md.*` as a firehose and use websocket snapshots for recovery.
 - Replay mode disables REST backfill, so snapshots initially contain only data observed since replay start. Recorded forming/closed bars are reconstructed from recorded raw ticks.
-- The 1000-client synthetic load test, long soak, full chaos disconnect matrix, REST fixture integration tests, and exact independent REST differential validator are not yet complete. NATS process restart was manually smoke-tested: async-nats reconnected and firehose publication resumed without process restart or sequence reset.
-- Client queue-depth gauges are not yet reset to zero on disconnect.
+- The long 2+ hour live soak is still running; partial evidence is below. Full chaos coverage is automated for fake-upstream dropout and NATS process restart, but broader MITM/network-partition scenarios remain. Independent REST validation is implemented with documented Alpaca crypto OHLC semantics; additional dense-market validation would improve coverage.
+- Client queue-depth gauges are reset to zero after disconnect cleanup.
 - Do not use broad `cargo fmt --all`; use the package-scoped command above because of the external read-only DigiTrade path dependency.
 
 ### Post-milestone hardening evidence

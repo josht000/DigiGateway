@@ -102,6 +102,62 @@ impl AlpacaRest {
         Ok(out)
     }
 
+    /// Fetch raw crypto/stock bar objects, preserving vendor fields such as
+    /// `n` and `vw` that the gateway's wire `Bar` intentionally does not carry.
+    /// Used by independent differential validation and fixture harnesses.
+    pub async fn bars_raw(
+        &self,
+        symbol: &str,
+        timeframe: &str,
+        start_s: i64,
+        end_s: i64,
+        page_limit: usize,
+    ) -> Result<Vec<serde_json::Value>, String> {
+        let crypto = digitrade_core::model::is_crypto_symbol(symbol);
+        let mut out = Vec::new();
+        let mut page_token: Option<String> = None;
+        for _ in 0..page_limit.max(1) {
+            let url = if crypto {
+                crypto_bars_url(
+                    &self.config,
+                    symbol,
+                    timeframe,
+                    start_s,
+                    end_s,
+                    page_token.as_deref(),
+                )
+            } else {
+                stock_bars_url(
+                    &self.config,
+                    symbol,
+                    timeframe,
+                    start_s,
+                    end_s,
+                    page_token.as_deref(),
+                )
+            };
+            let doc = self.get_json(&url).await?;
+            match doc.get("bars") {
+                Some(serde_json::Value::Array(items)) => out.extend(items.iter().cloned()),
+                Some(serde_json::Value::Object(map)) => {
+                    if let Some(items) = map.values().next().and_then(|v| v.as_array()) {
+                        out.extend(items.iter().cloned());
+                    }
+                }
+                _ => {}
+            }
+            match doc
+                .get("next_page_token")
+                .and_then(|v| v.as_str())
+                .filter(|s| !s.is_empty())
+            {
+                Some(token) => page_token = Some(token.to_owned()),
+                None => break,
+            }
+        }
+        Ok(out)
+    }
+
     pub async fn trades(
         &self,
         symbol: &str,
@@ -440,5 +496,58 @@ mod tests {
         assert_eq!(agg.len(), 2);
         assert_eq!(agg[0].volume, 3.0);
         assert_eq!(agg[1].ts, 30);
+    }
+
+    #[test]
+    fn committed_alpaca_crypto_fixtures_parse_and_trade_volumes_align() {
+        let bars_doc: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/alpaca/crypto_bars_btc_1m.json"))
+                .unwrap();
+        let trades_doc: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/alpaca/crypto_trades_btc.json"))
+                .unwrap();
+        let bars = parse_bars(&bars_doc);
+        let trades = parse_trades(&trades_doc);
+        assert_eq!(bars.len(), 20);
+        assert_eq!(trades.len(), 12);
+        assert!(bars.windows(2).all(|pair| pair[0].ts < pair[1].ts));
+        assert!(bars.iter().all(|bar| bar.ts % 60 == 0));
+        assert!(trades.windows(2).all(|pair| pair[0].0 <= pair[1].0));
+
+        // Alpaca crypto bar OHLC is quote-influenced, but `v` is trade volume.
+        // Therefore independent trade aggregation must match volume exactly in
+        // trade-bearing minutes even though OHLC need not match exactly.
+        let aggregated = aggregate_trades(&trades, 60);
+        let mut overlapping = 0usize;
+        let mut exact_volume_matches = 0usize;
+        for ours in &aggregated {
+            if let Some(vendor) = bars.iter().find(|bar| bar.ts == ours.ts) {
+                overlapping += 1;
+                let diff = (ours.volume - vendor.volume).abs();
+                let rel = diff / ours.volume.max(vendor.volume).max(f64::EPSILON);
+                if diff <= 1e-9 {
+                    exact_volume_matches += 1;
+                }
+                // Alpaca occasionally revises or consolidates very small crypto
+                // trades differently between endpoints. Require close agreement
+                // for every minute and exact agreement for the majority rather
+                // than pretending the vendor endpoints are byte-identical.
+                assert!(
+                    rel <= 0.02,
+                    "volume mismatch at {} beyond 2%: ours={} vendor={}",
+                    ours.ts,
+                    ours.volume,
+                    vendor.volume
+                );
+            }
+        }
+        assert!(
+            overlapping >= 5,
+            "fixture should contain several trade-bearing minutes"
+        );
+        assert!(
+            exact_volume_matches >= 4,
+            "most fixture minutes should match exactly"
+        );
     }
 }

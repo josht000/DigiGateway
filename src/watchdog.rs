@@ -39,9 +39,8 @@ pub fn spawn_watchdog(
                                 ));
                             }
                         }
-                        Some(FeedState::Disconnected) | None => {}
                         _ => {
-                            if age > stale_after.as_millis() as i64 {
+                            if should_mark_stale(entry.state, &entry.detail, age, stale_after) {
                                 entry.state = Some(FeedState::Stale);
                                 entry.detail = format!("no market data for {age} ms");
                                 entry.last_status_ms = now;
@@ -60,6 +59,28 @@ pub fn spawn_watchdog(
             }
         }
     })
+}
+
+fn should_mark_stale(
+    state: Option<FeedState>,
+    detail: &str,
+    age_ms: i64,
+    stale_after: Duration,
+) -> bool {
+    if age_ms <= stale_after.as_millis() as i64 || state == Some(FeedState::Stale) {
+        return false;
+    }
+    match state {
+        // A deliberately closed idle upstream is healthy resource management,
+        // not a stale feed. Any other disconnected state means the feed was
+        // desired but the vendor connection failed or dropped; it must still
+        // escalate to stale so clients receive the contracted outage signal.
+        Some(FeedState::Disconnected) => detail != "no desired symbols",
+        Some(_) => true,
+        // Never-connected feeds with no connection attempt are unknown rather
+        // than stale; connect failures set Disconnected and are covered above.
+        None => false,
+    }
 }
 
 #[cfg(test)]
@@ -81,5 +102,38 @@ mod tests {
         );
         let age = crate::metrics::now_unix_ms() - 1;
         assert!(age > 1000);
+    }
+
+    #[test]
+    fn dropped_desired_connection_escalates_to_stale() {
+        let threshold = Duration::from_millis(9_000);
+        assert!(should_mark_stale(
+            Some(FeedState::Disconnected),
+            "websocket ended",
+            9_001,
+            threshold
+        ));
+        assert!(!should_mark_stale(
+            Some(FeedState::Disconnected),
+            "websocket ended",
+            8_999,
+            threshold
+        ));
+    }
+
+    #[test]
+    fn intentionally_idle_connection_does_not_escalate_to_stale() {
+        assert!(!should_mark_stale(
+            Some(FeedState::Disconnected),
+            "no desired symbols",
+            i64::MAX,
+            Duration::from_millis(9_000)
+        ));
+        assert!(!should_mark_stale(
+            None,
+            "",
+            i64::MAX,
+            Duration::from_millis(9_000)
+        ));
     }
 }

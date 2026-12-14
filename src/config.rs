@@ -380,8 +380,8 @@ impl GatewayConfig {
             _ => None,
         };
 
-        let stale_after_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_AFTER_MS", 10_000, 1_000)?;
-        let stale_check_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_CHECK_MS", 1_000, 100)?;
+        let stale_after_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_AFTER_MS", 9_000, 1_000)?;
+        let stale_check_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_CHECK_MS", 500, 100)?;
         let recording_flush_ms =
             parse_u64(sources, "DIGITRADE_GATEWAY_RECORDING_FLUSH_MS", 1_000, 100)?;
 
