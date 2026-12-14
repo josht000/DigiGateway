@@ -127,6 +127,7 @@ enum HubCommand {
         state: FeedState,
         detail: String,
     },
+    RepublishFeedStatuses,
     Shutdown,
 }
 
@@ -249,6 +250,10 @@ impl HubHandle {
                 detail,
             })
             .await;
+    }
+
+    pub async fn republish_feed_statuses(&self) {
+        let _ = self.commands.send(HubCommand::RepublishFeedStatuses).await;
     }
 
     pub async fn shutdown(&self) {
@@ -562,6 +567,9 @@ impl HubActor {
                 detail,
             } => {
                 self.publish_status(&feed, state, &detail);
+            }
+            HubCommand::RepublishFeedStatuses => {
+                self.republish_feed_statuses();
             }
             HubCommand::Shutdown => {}
         }
@@ -1212,6 +1220,34 @@ impl HubActor {
         }
     }
 
+    /// Periodic heartbeat republish of the current state of every feed that
+    /// has one. Plain NATS firehose has no replay, so consumers that joined
+    /// late — or that age out feeds whose last status is older than their
+    /// staleness window — would otherwise never learn the state of a
+    /// long-stable feed. This is a pure republish: the snapshot of registry
+    /// state is taken inside the actor step so heartbeat ordering against
+    /// transition publishes is deterministic, and the registry transition
+    /// logic itself is untouched.
+    fn republish_feed_statuses(&mut self) {
+        let current: Vec<(String, FeedState, String)> = self
+            .feed_health
+            .read()
+            .map(|health| {
+                health
+                    .iter()
+                    .filter_map(|(feed, entry)| {
+                        entry
+                            .state
+                            .map(|state| (feed.clone(), state, entry.detail.clone()))
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        for (feed, state, detail) in current {
+            self.publish_status(&feed, state, &detail);
+        }
+    }
+
     fn publish_status(&mut self, feed: &str, state: FeedState, detail: &str) {
         let now = now_unix_ms();
         if let Ok(mut health) = self.feed_health.write() {
@@ -1601,6 +1637,114 @@ mod tests {
                 .is_err(),
             "no further status should be published after the single recovery"
         );
+        handle.shutdown().await;
+    }
+
+    /// Regression guard for the periodic status heartbeat: consumers age out
+    /// feeds whose last status is older than their staleness window, and plain
+    /// NATS firehose has no replay, so a long-stable feed must republish its
+    /// current state periodically even when no transitions occur.
+    #[tokio::test]
+    async fn status_heartbeat_republishes_current_state_without_transitions() {
+        let (hub, _control, _backfill_rx) = test_hub();
+        let handle = hub.handle();
+        let mut status_rx = handle.subscribe_status();
+        let feed = crate::upstream::CRYPTO_FEED;
+        hub.upstream_sender()
+            .send(MarketEvent::Status {
+                feed,
+                state: FeedState::Degraded,
+                detail: "connection limit: test".into(),
+                ts_recv: 1,
+            })
+            .await
+            .unwrap();
+        // Consume the one and only transition publish.
+        let transition = recv_status(&mut status_rx).await;
+        match &*transition {
+            ServerMessage::Status { state, .. } => assert_eq!(*state, FeedState::Degraded),
+            other => panic!("expected status, got {other:?}"),
+        }
+        // With no further transitions, the heartbeat at a 40 ms cadence must
+        // republish the current state at least twice within ~2.5x the interval.
+        let heartbeat =
+            crate::watchdog::spawn_status_heartbeat(handle.clone(), Duration::from_millis(40));
+        for index in 0..2 {
+            let republish = recv_status(&mut status_rx).await;
+            match &*republish {
+                ServerMessage::Status {
+                    feed: got,
+                    state,
+                    detail,
+                    ..
+                } => {
+                    assert_eq!(got, feed, "heartbeat {index} feed");
+                    assert_eq!(*state, FeedState::Degraded, "heartbeat {index} state");
+                    assert_eq!(detail, "connection limit: test", "heartbeat {index} detail");
+                }
+                other => panic!("expected status, got {other:?}"),
+            }
+        }
+        heartbeat.abort();
+        handle.shutdown().await;
+    }
+
+    /// Transitions must still publish exactly once when the heartbeat task is
+    /// running: the periodic republish is additive and never duplicates a
+    /// transition within the transition's own instant.
+    #[tokio::test]
+    async fn transitions_publish_exactly_once_with_heartbeat_running() {
+        let (hub, _control, _backfill_rx) = test_hub();
+        let handle = hub.handle();
+        let mut status_rx = handle.subscribe_status();
+        let feed = crate::upstream::CRYPTO_FEED;
+        // Effectively silent heartbeat (long interval); its immediate first
+        // tick fires before any feed state exists, so nothing is republished.
+        let heartbeat =
+            crate::watchdog::spawn_status_heartbeat(handle.clone(), Duration::from_secs(30));
+        tokio::time::sleep(Duration::from_millis(30)).await;
+        hub.upstream_sender()
+            .send(MarketEvent::Status {
+                feed,
+                state: FeedState::Degraded,
+                detail: "connection limit: test".into(),
+                ts_recv: 1,
+            })
+            .await
+            .unwrap();
+        hub.upstream_sender()
+            .send(MarketEvent::Trade {
+                feed,
+                symbol: "BTC/USD".into(),
+                price: 100.0,
+                size: 1.0,
+                ts_exchange: Some(1_700_000_000_000),
+                ts_recv: 1_700_000_000_010,
+            })
+            .await
+            .unwrap();
+        let degraded = recv_status(&mut status_rx).await;
+        match &*degraded {
+            ServerMessage::Status { state, .. } => assert_eq!(*state, FeedState::Degraded),
+            other => panic!("expected status, got {other:?}"),
+        }
+        let recovered = recv_status(&mut status_rx).await;
+        match &*recovered {
+            ServerMessage::Status { state, detail, .. } => {
+                assert_eq!(*state, FeedState::Recovered);
+                assert_eq!(detail, "market data resumed");
+            }
+            other => panic!("expected status, got {other:?}"),
+        }
+        // Exactly one publish per transition: nothing further inside the
+        // (heartbeat-silent) window.
+        assert!(
+            tokio::time::timeout(Duration::from_millis(250), status_rx.recv())
+                .await
+                .is_err(),
+            "no duplicate transition publishes beyond the periodic republish"
+        );
+        heartbeat.abort();
         handle.shutdown().await;
     }
 

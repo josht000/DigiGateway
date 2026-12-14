@@ -59,6 +59,7 @@ pub struct GatewayConfig {
     pub bar_grace_ms: u64,
     pub stale_after: Duration,
     pub stale_check_interval: Duration,
+    pub status_heartbeat: Duration,
     pub seed_symbols: Vec<String>,
     pub recording_enabled: bool,
     pub recording_dir: PathBuf,
@@ -382,6 +383,12 @@ impl GatewayConfig {
 
         let stale_after_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_AFTER_MS", 9_000, 1_000)?;
         let stale_check_ms = parse_u64(sources, "DIGITRADE_GATEWAY_STALE_CHECK_MS", 500, 100)?;
+        let status_heartbeat_ms = parse_u64(
+            sources,
+            "DIGITRADE_GATEWAY_STATUS_HEARTBEAT_MS",
+            10_000,
+            1_000,
+        )?;
         let recording_flush_ms =
             parse_u64(sources, "DIGITRADE_GATEWAY_RECORDING_FLUSH_MS", 1_000, 100)?;
 
@@ -436,6 +443,7 @@ impl GatewayConfig {
             bar_grace_ms: parse_u64(sources, "DIGITRADE_GATEWAY_BAR_GRACE_MS", 2_000, 0)?,
             stale_after: Duration::from_millis(stale_after_ms),
             stale_check_interval: Duration::from_millis(stale_check_ms),
+            status_heartbeat: Duration::from_millis(status_heartbeat_ms),
             seed_symbols: split_csv(
                 sources.get("DIGITRADE_GATEWAY_SEED_SYMBOLS"),
                 "BTC/USD,ETH/USD",

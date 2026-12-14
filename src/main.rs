@@ -11,7 +11,7 @@ use digitrade_gateway::server::{HttpState, router};
 use digitrade_gateway::upstream::{
     CRYPTO_FEED, STOCKS_FEED, SubscriptionMatrix, UpstreamHandle, spawn_alpaca_upstream,
 };
-use digitrade_gateway::watchdog::spawn_watchdog;
+use digitrade_gateway::watchdog::{spawn_status_heartbeat, spawn_watchdog};
 use digitrade_proto::Topic;
 use std::error::Error;
 use std::path::PathBuf;
@@ -165,6 +165,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
         config.stale_after,
         config.stale_check_interval,
     );
+    spawn_status_heartbeat(hub_handle.clone(), config.status_heartbeat);
 
     let mut state = HttpState::new(config.clone(), metrics.clone()).with_hub(hub_handle.clone());
     if let Some(path) = cli.replay.clone() {

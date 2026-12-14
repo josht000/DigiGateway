@@ -61,6 +61,26 @@ pub fn spawn_watchdog(
     })
 }
 
+/// Periodic feed-status heartbeat. Transition-only status publication leaves
+/// long-stable feeds silent for hours, but plain NATS firehose has no replay:
+/// late-joining consumers cannot learn feed state, and consumers that age out
+/// statuses older than their staleness window flap a healthy feed to down.
+/// This task republishes the current registry state of every feed on a fixed
+/// cadence. Heartbeats are pure republish — the hub actor snapshots and
+/// republishes the current registry state without altering transition logic,
+/// and per-feed status sequence numbers keep incrementing exactly as they do
+/// for transition publishes.
+pub fn spawn_status_heartbeat(hub: HubHandle, interval: Duration) -> tokio::task::JoinHandle<()> {
+    tokio::spawn(async move {
+        let mut interval = tokio::time::interval(interval.max(Duration::from_millis(100)));
+        interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        loop {
+            interval.tick().await;
+            hub.republish_feed_statuses().await;
+        }
+    })
+}
+
 fn should_mark_stale(
     state: Option<FeedState>,
     detail: &str,
