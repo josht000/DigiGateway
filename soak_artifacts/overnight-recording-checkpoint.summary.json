@@ -1,0 +1,15 @@
+{
+  "completeInputEventLines": 80737,
+  "decodeError": "incomplete frame",
+  "first": 1797232800841,
+  "input": "soak_artifacts/coordinator-recording-working-copy.jsonl.zst",
+  "inputEvents": 80737,
+  "last": 1797239944347,
+  "maxSeconds": null,
+  "output": "soak_artifacts/overnight-recording-checkpoint.jsonl.zst",
+  "outputEvents": 80737,
+  "spanMs": 7143506,
+  "strictVerify": true,
+  "truncatedFinalLine": false,
+  "type": "recording_snapshot"
+}
